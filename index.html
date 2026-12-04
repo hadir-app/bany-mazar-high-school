@@ -6,18 +6,18 @@
     <title>مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة | البوابة الرسمية</title>
     <meta
       name="description"
-      content="البوابة الرسمية المعتمدة لمدرسة بني مزار الثانوية الجديدة بنين (شرق المحطة) — إدارة بني مزار التعليمية بمحافظة المنيا. منارة العلم والانضباط والتميز الأكاديمي والرياضي، وبوابة الدخول لمنصات كيريو للبرمجة وسبريكس والثقافة المالية."
+      content="البوابة الرسمية المعتمدة لمدرسة بني مزار الثانوية الجديدة بنين (شرق المحطة) — إدارة بني مزار التعليمية بمحافظة المنيا. المرصد المعماري الحي، متابعة أحدث منشورات جروب المدرسة، وبوابة الدخول لمنصات كيريو للبرمجة وسبريكس والثقافة المالية."
     />
     <meta
       name="keywords"
       content="مدرسة ثانوية بني مزار, مدرسة بني مزار الثانوية الجديدة بنين, الثانوية بنين بني مزار, مدرسة بني مزار الثانوية بنين, ثانوية شرق المحطة, ثانوية بني مزار بنين, إدارة بني مزار التعليمية, مديرية التربية والتعليم بالمنيا, كيريو, سبريكس, الثقافة المالية, بنك المعرفة المصري, تنسيق الثانوية العامة بني مزار"
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#0f2336" />
+    <meta name="theme-color" content="#060E1A" />
     <link rel="canonical" href="https://bany-mazar-high-school.vercel.app/" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon.png?v=2" />
-    <link rel="apple-touch-icon" href="assets/images/favicon.png?v=2" />
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon.png?v=3" />
+    <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -43,14 +43,14 @@
     />
     <meta name="twitter:image" content="https://bany-mazar-high-school.vercel.app/assets/images/morning-assembly.jpg" />
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Readex Pro + Cairo + IBM Plex Sans Arabic + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=7" />
 
     <!-- Schema.org JSON-LD Structured Data: HighSchool -->
     <script type="application/ld+json">
@@ -83,9 +83,7 @@
           "latitude": 28.5026,
           "longitude": 30.8020
         },
-        "sameAs": [
-          "https://facebook.com/groups/alsanay2014/"
-        ]
+        "sameAs": ["https://facebook.com/groups/alsanay2014/"]
       }
     </script>
 
@@ -132,17 +130,13 @@
     </script>
   </head>
   <body>
-    <!-- طبقة شعار المدرسة المائية المحفورة خلف المربعات (تستخدم mix-blend-mode لإخفاء الخلفية البيضاء تماماً) -->
-    <div class="stationery-watermark-layer" aria-hidden="true">
-      <img src="assets/images/logo.jpg" alt="" class="wm-seal wm-center" width="580" height="580" />
-      <img src="assets/images/logo.jpg" alt="" class="wm-seal wm-top-left" width="320" height="320" />
-      <img src="assets/images/logo.jpg" alt="" class="wm-seal wm-bottom-right" width="340" height="340" />
-    </div>
+    <a href="#main-content" class="skip-link visually-hidden">انتقل إلى المحتوى الرئيسي</a>
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-    <!-- الشريط السيادي العلوي الرفيع -->
+    <!-- الشريط السيادي العلوي: التوقيت الحي بتوقيت بني مزار + حالة اليوم الدراسي -->
     <div class="official-topbar">
       <div class="container topbar-inner">
-        <div class="topbar-right">
+        <div class="topbar-cluster">
           <svg
             class="egypt-flag-svg"
             viewBox="0 0 36 24"
@@ -151,28 +145,30 @@
             role="img"
             aria-label="علم جمهورية مصر العربية"
           >
+            <title>علم جمهورية مصر العربية</title>
             <rect width="36" height="8" y="0" fill="#CE1126" />
             <rect width="36" height="8" y="8" fill="#FFFFFF" />
             <rect width="36" height="8" y="16" fill="#000000" />
-            <!-- نسر صلاح الدين الذهبي في منتصف الشريط الأبيض -->
             <g fill="#C09300">
               <path d="M18 8.7c-.5 0-.9.3-.9.8 0 .3.1.5.3.6l-1.9.8c-.3.1-.5.4-.5.8v2.2c0 .5.3.9.8 1.1l1.2.4-.5.8h3l-.5-.8 1.2-.4c.5-.2.8-.6.8-1.1v-2.2c0-.4-.2-.7-.5-.8l-1.9-.8c.2-.1.3-.3.3-.6 0-.5-.4-.8-.9-.8z" />
               <rect x="16.9" y="10.9" width="2.2" height="2.4" rx="0.3" fill="#FFF8DC" stroke="#C09300" stroke-width="0.35" />
               <rect x="16" y="14.9" width="4" height="0.65" rx="0.2" fill="#C09300" />
             </g>
-            <rect width="35.5" height="23.5" x="0.25" y="0.25" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.5" />
+            <rect width="35.5" height="23.5" x="0.25" y="0.25" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.5" />
           </svg>
           <span>جمهورية مصر العربية • مديرية التربية والتعليم بالمنيا • إدارة بني مزار التعليمية</span>
         </div>
-        <div class="topbar-left">
-          <span id="liveCurrentDate">بني مزار — شرق المحطة</span>
-          <span class="topbar-dot">•</span>
-          <span>طابور الصباح: 7:30 ص</span>
+
+        <div class="topbar-cluster topbar-telemetry">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="liveSchoolPulseText">جاري قراءة توقيت بني مزار...</span>
+          <span class="topbar-sep" aria-hidden="true">|</span>
+          <span id="liveCurrentDate">شرق المحطة — بني مزار</span>
         </div>
       </div>
     </div>
 
-    <!-- الهيدر الكحلي الرسمي الثابت (متوازن 3 مناطق بدون تسجيل دخول) -->
+    <!-- الهيدر المعماري الثابت -->
     <header class="site-navbar" id="topHeader">
       <div class="container navbar-container">
         <a href="#home" class="brand-lockup">
@@ -180,47 +176,39 @@
             <img
               src="assets/images/logo.jpg"
               alt="شعار مدرسة بني مزار الثانوية الجديدة بنين"
-              width="54"
-              height="54"
+              width="48"
+              height="48"
             />
           </div>
           <div class="brand-copy">
-            <h1>مدرسة بني مزار الثانوية الجديدة بنين</h1>
-            <span>شرق المحطة — منارة العلم والتميز في بني مزار</span>
+            <span class="brand-title">مدرسة بني مزار الثانوية الجديدة بنين</span>
+            <span class="brand-sub">شرق المحطة • البوابة الرسمية المعتمدة</span>
           </div>
         </a>
 
         <nav class="primary-nav" id="primaryNav" aria-label="التنقل الرئيسي">
           <a href="#home" class="nav-link active" data-section="home">الرئيسية</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#principal" class="nav-link" data-section="principal">كلمة المدير</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#about" class="nav-link" data-section="about">عن المدرسة</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#teachers" class="nav-link" data-section="teachers">المعلمين</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#newsroom" class="nav-link" data-section="newsroom">أحدث المنشورات</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#highlights" class="nav-link" data-section="highlights">أعظم اللحظات</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#quick-links" class="nav-link" data-section="quick-links">الخدمات والروابط</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#location" class="nav-link" data-section="location">موقع المدرسة</a>
-          <span class="nav-divider" aria-hidden="true">•</span>
-          <a href="#faq" class="nav-link" data-section="faq">الأسئلة الشائعة</a>
+          <a href="#principal" class="nav-link" data-section="principal">القيادة</a>
+          <a href="#observatory" class="nav-link" data-section="observatory">المرصد الحي</a>
+          <a href="#newsroom" class="nav-link" data-section="newsroom">أحدث منشور</a>
+          <a href="#quick-links" class="nav-link" data-section="quick-links">المنصات</a>
+          <a href="#highlights" class="nav-link" data-section="highlights">ذاكرة الصرح</a>
+          <a href="#teachers" class="nav-link" data-section="teachers">المعلمون</a>
+          <a href="#location" class="nav-link" data-section="location">المقر</a>
         </nav>
 
-        <div class="navbar-left-slot">
+        <div class="navbar-actions">
           <a
             href="https://facebook.com/groups/alsanay2014/"
             target="_blank"
             rel="noopener noreferrer"
             id="headerFbPageBtn"
             class="header-fb-cta"
-            title="الانضمام لجروب مدرسة بني مزار الثانوية بنين الرسمي على فيسبوك"
           >
-            <span class="header-fb-icon" aria-hidden="true">f</span>
-            <span>جروب المدرسة ↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="header-fb-svg">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+            <span>جروب المدرسة</span>
           </a>
 
           <button
@@ -237,785 +225,586 @@
           </button>
         </div>
       </div>
+
+      <!-- شريط التنبيه العاجل المرتبط تلقائياً بأحدث منشور على الجروب -->
+      <div class="breaking-ticker-bar" id="breakingTickerBar">
+        <div class="container breaking-ticker-inner">
+          <span class="breaking-label">
+            <span class="breaking-beacon" aria-hidden="true"></span>
+            <span>أحدث منشور بالجروب</span>
+          </span>
+          <a href="#newsroom" class="breaking-link" id="breakingTickerLink">
+            <span id="breakingTickerTitle">جاري الاتصال بمزود البث الحي لجروب المدرسة...</span>
+            <span class="breaking-age-chip" id="breakingTickerAge">مزامنة حية</span>
+          </a>
+        </div>
+      </div>
     </header>
 
-    <!-- البانر المعماري العريض (Hero Banner) مع أسهم تنقل سريعة -->
+    <!-- المسرح الافتتاحي المعماري -->
     <section class="hero-stage" id="home" aria-label="الترحيب الرئيسي">
-      <div class="hero-media-wrapper">
-        <img
-          src="assets/images/morning-assembly.jpg"
-          alt="اصطفاف طلاب ومعلمي مدرسة بني مزار الثانوية الجديدة بنين في طابور الصباح"
-          class="hero-slide-img active"
-          id="heroMainImg"
-          width="1280"
-          height="960"
-          fetchpriority="high"
-        />
-        <div class="hero-scrim"></div>
-      </div>
+      <div class="hero-backdrop-grid" aria-hidden="true"></div>
 
-      <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrevBtn" aria-label="المشهد السابق (RTL)">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" /></svg>
-      </button>
-      <button type="button" class="hero-arrow hero-arrow-next" id="heroNextBtn" aria-label="المشهد التالي (RTL)">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" /></svg>
-      </button>
-
-      <div class="container hero-content-wrap">
-        <div class="hero-emblem-mobile">
-          <img src="assets/images/logo.jpg" alt="شعار المدرسة" width="72" height="72" />
-        </div>
-
-        <span class="hero-kicker">البوابة الرسمية للصرح التعليمي ببني مزار</span>
-        <h2 class="hero-title">مرحباً بكم في مدرسة بني مزار الثانوية الجديدة بنين</h2>
-        <p class="hero-subtitle">شرق المحطة - منارة العلم والتميز في بني مزار</p>
-
-        <div class="hero-cta-row">
-          <a href="#quick-links" class="btn-institutional btn-gold">روابط هامة للطلاب</a>
-          <a href="#newsroom" class="btn-institutional btn-maroon">أحدث الأخبار</a>
-        </div>
-
-        <!-- أزرار تبديل خلفية البانر بين الطابور وواجهة المدرسة والملعب -->
-        <div class="hero-scene-switcher" role="group" aria-label="مشاهد المدرسة">
-          <button
-            type="button"
-            class="scene-pill active"
-            data-img="assets/images/morning-assembly.jpg"
-            data-alt="اصطفاف طلاب ومعلمي مدرسة بني مزار الثانوية الجديدة بنين"
-          >
-            طابور الصباح والفناء
-          </button>
-          <button
-            type="button"
-            class="scene-pill"
-            data-img="assets/images/school-facade.jpg"
-            data-alt="واجهة مدرسة بني مزار الثانوية الجديدة بنين وعلم مصر"
-          >
-            واجهة المبنى الرئيسي
-          </button>
-          <button
-            type="button"
-            class="scene-pill"
-            data-img="assets/images/sports-field.jpg"
-            data-alt="الملعب الخماسي النجيل الصناعي بالمدرسة"
-          >
-            الملعب الرياضي المطور
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- شريط البطاقات الإحصائية المتداخل مع البانر -->
-    <section class="floating-metrics-wrap" aria-label="بطاقة أرقام المدرسة">
-      <div class="container">
-        <div class="metrics-ribbon">
-          <div class="metric-item">
-            <div class="metric-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
-              </svg>
-            </div>
-            <div>
-              <strong>المرحلة الثانوية العامة</strong>
-              <span>الصفوف الأول والثاني والثالث الثانوي</span>
-            </div>
+      <div class="container hero-command-grid">
+        <div class="hero-editorial-col">
+          <div class="hero-kicker-row">
+            <span class="hero-monograph-tag" dir="ltr">[BMHS • EST. EAST STATION]</span>
+            <span class="hero-directorate-note">إدارة بني مزار التعليمية — محافظة المنيا</span>
           </div>
 
-          <div class="metric-item">
-            <div class="metric-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-            <div>
-              <strong>نخبة هيئة التدريس</strong>
-              <span>كبار المعلمين والخبراء في كافة التخصصات</span>
-            </div>
-          </div>
+          <h1 class="hero-title">
+            صرح التعليم الثانوي
+            <span class="hero-title-accent">بشرق المحطة — بني مزار</span>
+          </h1>
 
-          <div class="metric-item">
-            <div class="metric-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                <path d="M2 12h20" />
-              </svg>
-            </div>
-            <div>
-              <strong>منشآت وملاعب مطورة</strong>
-              <span>مبنيان دراسيان وملعب خماسي نجيل صناعي</span>
-            </div>
-          </div>
+          <p class="hero-subtitle">
+            البوابة الرقمية الموحدة لمدرسة بني مزار الثانوية الجديدة بنين؛ تجمع بين الانضباط الصباحي وتاريخ المباني المطورة، ومتابعة لحظية لأحدث منشور من جروب المدرسة، وبوصلة ذكية لمنصات كيريو وسبريكس والمعلمين.
+          </p>
 
-          <div class="metric-item">
-            <div class="metric-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-            <div>
-              <strong>موقع مركزي متميز</strong>
-              <span>شرق المحطة — قلب مدينة بني مزار بالمنيا</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <main>
-      <!-- 1. قسم كلمة مدير المدرسة (بطاقة عنابية فخمة بصورة غير مقصوصة) -->
-      <section class="section-band band-ivory" id="principal">
-        <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">القيادة التربوية</span>
-            <h2 class="arch-title">كلمة مدير المدرسة</h2>
-            <div class="arch-rule"><span></span></div>
-          </div>
-
-          <div class="principal-executive-card">
-            <div class="principal-velvet-body">
-              <span class="quote-ornament" aria-hidden="true">«</span>
-              <div class="principal-kicker-row">
-                <span class="gold-tag">رسالة الإدارة المدرسية</span>
-                <span>مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة</span>
-              </div>
-              <h3>كلمة إدارة المدرسة..</h3>
-              <p class="principal-lead">
-                نرحب بأبنائنا الطلاب، والسادة أولياء الأمور الكرام في رحاب <strong>مدرسة بني مزار الثانوية الجديدة بنين (شرق المحطة)</strong>.. هذا الصرح التربوي الذي نفخر بانتمائنا إليه، ونسعى في كل يوم دراسي يبدأ بتحية علم مصر أن نغرس في نفوس أبنائنا قيم الجدية، الانضباط، والتفوق العلمي والأخلاقي.
-              </p>
-              <p class="principal-sub">
-                تفتح إدارة المدرسة أبوابها دوماً للتواصل البناء مع الطلاب وأولياء الأمور، وتعمل بتكاتف كامل مع السادة الوكلاء وكبار المعلمين لتوفير بيئة تعليمية ورياضية تليق بأبناء مركز بني مزار وتؤهلهم لكبرى الكليات الجامعية.
-              </p>
-
-              <div class="principal-footer-bar">
-                <div class="principal-signature">
-                  <strong>مدير المدرسة</strong>
-                  <span>إدارة مدرسة بني مزار الثانوية الجديدة بنين</span>
-                </div>
-                <div class="principal-seal-stamp" aria-hidden="true">
-                  <img src="assets/images/logo.jpg" alt="" />
-                </div>
-              </div>
-            </div>
-
-            <div class="principal-portrait-box">
-              <div class="portrait-gold-bezel">
-                <img
-                  src="assets/images/principal.jpg"
-                  alt="السيد مدير مدرسة بني مزار الثانوية الجديدة بنين في طابور الصباح"
-                  width="692"
-                  height="1280"
-                  loading="lazy"
-                />
-                <div class="portrait-caption-strip">
-                  <strong>قيادة ميدانية قدوة</strong>
-                  <span>وسط أبنائه الطلاب في الطابور الصباحي</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. قسم ماذا عن المدرسة (About Section بخلفية رملية هادئة يظهر عليها ختم الشعار) -->
-      <section class="section-band band-sandstone" id="about">
-        <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">تاريخ عريق وتطوير معاصر</span>
-            <h2 class="arch-title">ماذا عن مدرسة بني مزار الثانوية الجديدة بنين؟</h2>
-            <div class="arch-rule"><span></span></div>
-          </div>
-
-          <div class="about-editorial-grid">
-            <div class="about-narrative-card surface-card">
-              <div class="narrative-crest-head">
-                <img src="assets/images/logo.jpg" alt="شعار المدرسة" class="crest-blend" />
-                <div>
-                  <h3>قلعة التعليم الثانوي العام للبنين بشرق المحطة</h3>
-                  <span>تابعة لإدارة بني مزار التعليمية — مديرية التربية والتعليم بمحافظة المنيا</span>
-                </div>
-              </div>
-
-              <p>
-                تُعد <strong>مدرسة بني مزار الثانوية الجديدة بنين</strong> واحدة من أعرق وأهم المؤسسات التعليمية الثانوية بشمال محافظة المنيا. وبفضل أعمال التطوير ورفع الكفاءة الحديثة، تجمع المدرسة اليوم بين الأصالة المعمارية لمبانيها الدراسية وتكامل مرافقها التربوية والرياضية.
-              </p>
-
-              <div class="vision-pillars-grid">
-                <div class="v-pillar">
-                  <span class="v-pillar-num">01</span>
-                  <div>
-                    <h4>التفوق العلمي والأكاديمي</h4>
-                    <p>رعاية متكاملة لطلاب الشعبتين العلمية (علوم ورياضة) والأدبية ومعامل مجهزة للتطبيق العملي.</p>
-                  </div>
-                </div>
-                <div class="v-pillar">
-                  <span class="v-pillar-num">02</span>
-                  <div>
-                    <h4>الانضباط والانتماء الوطني</h4>
-                    <p>اصطفاف صباحي منتظم، إذاعة مدرسية هادفة، وترسيخ قيم الاحترام المتبادل والقدوة الحسنة.</p>
-                  </div>
-                </div>
-                <div class="v-pillar">
-                  <span class="v-pillar-num">03</span>
-                  <div>
-                    <h4>بناء الشخصية والنشاط الرياضي</h4>
-                    <p>ملعب خماسي حديث بالنجيل الصناعي وجداريات أولمبية لاحتضان البطولات المدرسية والمواهب.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-collage">
-              <figure class="collage-primary surface-card">
-                <img
-                  src="assets/images/school-facade.jpg"
-                  alt="واجهة مدرسة بني مزار الثانوية الجديدة بنين وعلم مصر"
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                />
-                <figcaption>واجهة الصرح التعليمي ويتوسطها علم جمهورية مصر العربية</figcaption>
-              </figure>
-
-              <figure class="collage-secondary surface-card">
-                <img
-                  src="assets/images/school-campus.jpg"
-                  alt="الأجنحة الدراسية وفناء المدرسة"
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                />
-                <figcaption>تكامل المبنيين الدراسيين والفناء المركزي الفسيح</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. قسم التدرج الوظيفي وهيئة التدريس (3-Tier Academic Hierarchy) -->
-      <section class="section-band band-ivory" id="teachers">
-        <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">الهيكل الإداري والأكاديمي</span>
-            <h2 class="arch-title">هيئة التدريس وتدرج المعلمين</h2>
-            <div class="arch-rule"><span></span></div>
-          </div>
-
-          <!-- المستوى القيادي والوكلاء (شجرة التدرج التنظيمي) -->
-          <div class="org-hierarchy-box surface-card">
-            <div class="org-tier-top">
-              <div class="org-leader-pill">
-                <span class="org-badge-gold">قمة الهرم الإداري</span>
-                <strong>مدير المدرسة</strong>
-                <span>الإشراف العام والقيادة التربوية</span>
-              </div>
-            </div>
-            <div class="org-stem" aria-hidden="true"></div>
-            <div class="org-tier-deputies">
-              <div class="org-deputy-card">
-                <strong>وكيل شؤون الطلاب</strong>
-                <span>انتظام الصفوف • السجلات • الامتحانات</span>
-              </div>
-              <div class="org-deputy-card">
-                <strong>وكيل شؤون المعلمين</strong>
-                <span>الجدول المدرسي • الإشراف الأكاديمي</span>
-              </div>
-              <div class="org-deputy-card">
-                <strong>وكيل الأنشطة الطلابية</strong>
-                <span>الإذاعة • الملعب الرياضي • المسابقات</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- شريط تصفية أقسام المعلمين -->
-          <div class="teachers-toolbar">
-            <p class="toolbar-note">اختر التخصص لاستعراض أسرة المادة والتدرج التدريسي:</p>
-            <div class="dept-filter-pills" id="deptTabs" role="tablist" aria-label="أقسام هيئة التدريس">
-              <button class="dept-pill active" data-dept="all" type="button">جميع التخصصات</button>
-              <button class="dept-pill" data-dept="arabic" type="button">اللغة العربية والدين</button>
-              <button class="dept-pill" data-dept="math" type="button">الرياضيات</button>
-              <button class="dept-pill" data-dept="science" type="button">العلوم والمعامل</button>
-              <button class="dept-pill" data-dept="languages" type="button">اللغات الأجنبية</button>
-              <button class="dept-pill" data-dept="humanities" type="button">المواد الأدبية والأنشطة</button>
-            </div>
-          </div>
-
-          <!-- شبكة كروت هيئة التدريس (3 أعمدة متناسقة بأيقونات أكاديمية وصور دائرية) -->
-          <div class="faculty-cards-grid" id="teachersGrid"></div>
-
-          <!-- شريط توجيه مباشر لبوابات المعلمين والترقيات والأكاديمية -->
-          <div class="teachers-portals-callout surface-card" style="margin-top: 1.5rem; padding: 1.15rem 1.4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-right: 4px solid var(--gold-500);">
-            <div>
-              <h3 style="font-size: 1.05rem; color: var(--navy-900); margin-bottom: 0.25rem;">بوابات وخدمات السادة المعلمين (الكادر والترقيات وبيان الحالة)</h3>
-              <p style="font-size: 0.85rem; color: var(--ink-700);">منصة الأكاديمية المهنية للمعلمين، استخراج صحيفة أحوال معلم، والبريد الموحد للمعلمين.</p>
-            </div>
-            <a href="#teacher-portals" class="btn-institutional btn-maroon" style="padding: 0.45rem 1.15rem; font-size: 0.84rem;">
-              استعراض بوابات المعلمين ↗
+          <div class="hero-cta-row">
+            <a href="#observatory" class="btn-arch btn-brass">
+              <span>استكشف المرصد المعماري الحي</span>
+              <span class="btn-arrow-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              </span>
+            </a>
+            <a href="#newsroom" class="btn-arch btn-crimson-solid">
+              <span>أحدث منشور من فيسبوك</span>
+            </a>
+            <a href="#quick-links" class="btn-arch btn-glass-outline">
+              <span>منصات كيريو والمعلمين</span>
             </a>
           </div>
         </div>
-      </section>
 
-      <!-- 4. قسم أحدث المنشورات تلقائياً من جروب المدرسة على فيسبوك بالصور والنصوص -->
-      <section class="section-band band-sandstone" id="newsroom">
-        <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">المتابعة الإعلامية الحية</span>
-            <h2 class="arch-title">أحدث المنشورات من جروب المدرسة الرسمي على فيسبوك</h2>
-            <div class="arch-rule"><span></span></div>
+        <!-- الإطار البصري المعماري الجانبي (بدل الخلفية العشوائية المشوهة) -->
+        <aside class="hero-viewport-panel" aria-label="معرض مشاهد المدرسة">
+          <div class="viewport-frame-shell">
+            <img
+              src="assets/images/morning-assembly.jpg"
+              alt="اصطفاف طلاب ومعلمي مدرسة بني مزار الثانوية الجديدة بنين في طابور الصباح"
+              class="hero-viewport-img"
+              id="heroMainImg"
+              width="1280"
+              height="960"
+              fetchpriority="high"
+            />
+            <div class="viewport-scrim" aria-hidden="true"></div>
+            <div class="viewport-hud-top">
+              <span class="hud-scene-code" id="heroSceneCode" dir="ltr">FIG. 01</span>
+              <button
+                type="button"
+                class="viewport-autoplay-btn"
+                id="heroAutoplayBtn"
+                aria-label="إيقاف تقليب المشاهد التلقائي"
+              >
+                إيقاف العرض
+              </button>
+            </div>
+            <div class="viewport-hud-bottom">
+              <strong id="heroSceneCaption">طابور الصباح والفناء المركزي</strong>
+              <span id="heroSceneSub">الاصطفاف اليومي وتحية علم مصر — ٧:٣٠ صباحاً</span>
+            </div>
           </div>
 
-          <div class="newsroom-dual-grid" id="fbPageSyncRoot">
-            <!-- العمود الأيمن: آخر المنشورات المسحوبة من الجروب -->
-            <div class="news-list-panel surface-card">
-              <div class="news-panel-top">
-                <div>
-                  <h3>آخر منشورات جروب المدرسة المعتمد</h3>
-                  <span>المنشورات الفعلية الموثقة بنصوصها وصورها المعتمدة من إدارة المدرسة</span>
+          <div class="viewport-controls-bar">
+            <div class="hero-scene-switcher" id="heroSceneSwitcher" role="group" aria-label="اختيار مشهد المدرسة"></div>
+            <div class="hero-arrows-inline">
+              <button type="button" class="hero-arrow-btn" id="heroPrevBtn" aria-label="المشهد السابق">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+              <button type="button" class="hero-arrow-btn" id="heroNextBtn" aria-label="المشهد التالي">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- دفتر الأرقام المؤسسية المكشوف 1px -->
+      <div class="hero-ledger-strip">
+        <div class="container">
+          <div class="metrics-ledger-grid" id="metricsRibbon"></div>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content" tabindex="-1">
+      <!-- 01. كلمة القيادة المدرسية والهوية -->
+      <section class="section-band band-limestone" id="principal">
+        <div class="container">
+          <header class="section-header-editorial">
+            <div class="header-meta-row">
+              <span class="section-index-tag" dir="ltr">01 / LEADERSHIP</span>
+              <span class="arch-eyebrow">القيادة التربوية والانضباط الميداني</span>
+            </div>
+            <div class="header-split-title">
+              <h2 class="arch-title">كلمة إدارة المدرسة وركائز الصرح التعليمي</h2>
+              <p class="arch-lead-note">تلاحم ميداني يومي خلف علم مصر لصناعة جيل متفوق علمياً وأخلاقياً في قلب بني مزار.</p>
+            </div>
+          </header>
+
+          <div class="principal-editorial-grid">
+            <figure class="principal-portrait-plate">
+              <img
+                src="assets/images/principal.jpg"
+                alt="السيد مدير مدرسة بني مزار الثانوية الجديدة بنين في طابور الصباح"
+                width="692"
+                height="1280"
+                loading="lazy"
+              />
+              <figcaption class="portrait-plate-caption">
+                <span class="caption-kicker">طابور الصباح وتحية العلم</span>
+                <strong>قيادة ميدانية وسط أبنائنا الطلاب</strong>
+              </figcaption>
+            </figure>
+
+            <div class="principal-content-stack">
+              <article class="principal-manifesto-card">
+                <div class="manifesto-head-bar">
+                  <span class="crimson-stamp">رسالة الإدارة المدرسية</span>
+                  <span class="mono-meta" dir="ltr">BANI MAZAR • EAST STATION</span>
                 </div>
-                <div class="news-cat-tabs" id="newsCatTabs">
-                  <button type="button" class="news-cat-btn active" data-cat="all">الكل</button>
-                  <button type="button" class="news-cat-btn" data-cat="announcements">البيانات الرسمية</button>
-                  <button type="button" class="news-cat-btn" data-cat="activities">التكريم والأنشطة</button>
+
+                <blockquote class="principal-blockquote">
+                  <p class="principal-lead">
+                    نرحب بأبنائنا الطلاب، والسادة أولياء الأمور الكرام في رحاب <strong>مدرسة بني مزار الثانوية الجديدة بنين (شرق المحطة)</strong>.. هذا الصرح التربوي الذي نفخر بانتمائنا إليه، ونسعى في كل يوم دراسي يبدأ بتحية علم مصر أن نغرس في نفوس أبنائنا قيم الجدية، الانضباط، والتفوق العلمي والأخلاقي.
+                  </p>
+                  <p class="principal-sub">
+                    تفتح إدارة المدرسة أبوابها دوماً للتواصل البناء مع الطلاب وأولياء الأمور، وتعمل بتكاتف كامل مع السادة الوكلاء وكبار المعلمين لتوفير بيئة تعليمية ورياضية تليق بأبناء مركز بني مزار وتؤهلهم لكبرى الكليات الجامعية.
+                  </p>
+                </blockquote>
+
+                <div class="principal-signature-bar">
+                  <div>
+                    <strong>السيد مدير المدرسة</strong>
+                    <span>إدارة مدرسة بني مزار الثانوية الجديدة بنين</span>
+                  </div>
+                  <div class="crest-seal-mini" aria-hidden="true">
+                    <img src="assets/images/logo.jpg" alt="" width="56" height="56" loading="lazy" />
+                  </div>
                 </div>
+              </article>
+
+              <!-- دفتر ركائز المدرسة المرقم -->
+              <div class="vision-pillars-ledger" id="visionPillarsList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. القطعة التفاعلية العبقرية (POLARITY SHIFT: MIDNIGHT BLUEPRINT) -->
+      <section class="section-band band-blueprint-dark" id="observatory">
+        <div class="container">
+          <header class="section-header-editorial header-on-dark">
+            <div class="header-meta-row">
+              <span class="section-index-tag tag-brass" dir="ltr">02 / INTERACTIVE OBSERVATORY</span>
+              <span class="arch-eyebrow">المرصد المعماري الحي ومُحاكي اليوم الدراسي</span>
+            </div>
+            <div class="header-split-title">
+              <h2 class="arch-title">استكشف حرم المدرسة وتفاصيل اليوم الدراسي لحظة بلحظة</h2>
+              <p class="arch-lead-note">
+                حرّك شريط الزمن من طابور السابعة والنصف صباحاً حتى نهاية اليوم، أو اضغط على أي مبنى داخل المخطط المعماري لمعاينة نشاطه ومرافقه.
+              </p>
+            </div>
+          </header>
+
+          <div class="observatory-workbench">
+            <!-- شريط التحكم الزمني ووضع X-Ray -->
+            <div class="observatory-toolbar">
+              <div class="time-scrubber-group">
+                <div class="scrubber-label-row">
+                  <label for="schoolDayScrubber" class="scrubber-title">
+                    <span>التوقيت التفاعلي لليوم الدراسي:</span>
+                    <strong id="obsActiveTimeDisplay" class="brass-text">٠٧:٣٠ صباحاً — اصطفاف طابور الصباح</strong>
+                  </label>
+                  <button type="button" class="obs-sync-now-btn" id="obsSyncLiveBtn">
+                    مزامنة مع توقيت بني مزار الآن
+                  </button>
+                </div>
+                <input
+                  type="range"
+                  id="schoolDayScrubber"
+                  class="school-day-range"
+                  min="0"
+                  max="4"
+                  step="1"
+                  value="0"
+                  aria-label="التنقل بين فترات اليوم الدراسي"
+                />
+                <div class="scrubber-ticks" id="obsTimeTicks" role="group" aria-label="محطات اليوم الدراسي"></div>
               </div>
 
-              <div class="news-feed-stack" id="newsFeedStack"></div>
+              <div class="xray-mode-switch" role="group" aria-label="نمط العرض المعماري">
+                <button type="button" class="xray-btn active" data-obs-mode="hybrid" aria-pressed="true">
+                  المخطط + الصورة
+                </button>
+                <button type="button" class="xray-btn" data-obs-mode="blueprint" aria-pressed="false">
+                  وضع المخطط الهندسي X-Ray
+                </button>
+              </div>
             </div>
 
-            <!-- العمود الأيسر: الإطار العنابي المميز لمعاينة منشور فيسبوك بالصورة والنص -->
-            <aside class="fb-showcase-frame" aria-label="إطار جروب فيسبوك المدرسة">
-              <div class="fb-frame-top">
-                <div>
-                  <h3>جروب المدرسة على فيسبوك</h3>
-                  <span class="fb-sync-status" id="fbSyncStatus">● متصل بجروب المدرسة الرسمي (alsanay2014)</span>
-                </div>
-                <div class="fb-nav-arrows">
-                  <button type="button" id="fbPrevBtn" class="fb-arrow-btn" aria-label="المنشور السابق">‹</button>
-                  <button type="button" id="fbNextBtn" class="fb-arrow-btn" aria-label="المنشور التالي">›</button>
+            <!-- مسرح المخطط المعماري + بطاقة التليمترية -->
+            <div class="observatory-stage-grid" id="observatoryStage" data-mode="hybrid">
+              <div class="campus-blueprint-canvas" id="campusBlueprintCanvas">
+                <div class="sky-atmosphere-layer" id="obsSkyAtmosphere" aria-hidden="true"></div>
+
+                <!-- خريطة أيزومترية معمارية حقيقية لمرافق شرق المحطة -->
+                <svg
+                  class="campus-isometric-svg"
+                  viewBox="0 0 800 480"
+                  role="img"
+                  aria-label="مخطط معماري تفاعلي لمباني وفناء وملعب مدرسة بني مزار الثانوية الجديدة بنين"
+                >
+                  <defs>
+                    <pattern id="draftGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(227,169,78,0.12)" stroke-width="0.8" />
+                    </pattern>
+                    <linearGradient id="sunBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#E3A94E" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#E3A94E" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect width="800" height="480" fill="url(#draftGrid)" />
+                  <polygon id="obsSunBeam" points="650,35 760,35 460,420 180,380" fill="url(#sunBeamGrad)" />
+
+                  <!-- مسار الشمس -->
+                  <path d="M 90 120 Q 400 15 710 120" fill="none" stroke="rgba(227,169,78,0.35)" stroke-dasharray="5 6" stroke-width="1.4" />
+                  <circle id="obsSunOrb" cx="620" cy="88" r="14" fill="#E3A94E" opacity="0.9" />
+
+                  <!-- السور والمنطقة المحيطة بشرق المحطة -->
+                  <polygon points="75,310 400,155 725,305 400,448" fill="rgba(16,36,58,0.68)" stroke="rgba(227,169,78,0.42)" stroke-width="1.5" />
+
+                  <!-- ZONE 03: فناء الاصطفاف الصباحي ومنصة الإذاعة -->
+                  <g class="campus-zone-node active" data-zone="courtyard" tabindex="0" role="button" aria-label="فناء الطابور الصباحي ومنصة الإذاعة">
+                    <polygon class="zone-surface" points="255,305 425,222 545,282 375,368" fill="rgba(245,240,230,0.13)" stroke="#E3A94E" stroke-width="1.8" />
+                    <line x1="365" y1="295" x2="365" y2="232" stroke="#FAF7F0" stroke-width="2.2" />
+                    <rect x="365" y="233" width="26" height="15" fill="#CE1126" />
+                    <rect x="365" y="238" width="26" height="5" fill="#FFFFFF" />
+                    <rect x="365" y="243" width="26" height="5" fill="#0B0B0B" />
+                    <circle class="zone-beacon" cx="400" cy="295" r="7" />
+                    <text x="400" y="328" class="zone-svg-label" text-anchor="middle">03 • فناء الطابور</text>
+                  </g>
+
+                  <!-- ZONE 01: المبنى الدراسي الرئيسي (الكاسرات الشمسية) -->
+                  <g class="campus-zone-node" data-zone="facade" tabindex="0" role="button" aria-label="المبنى الدراسي الرئيسي ذو الكاسرات الشمسية">
+                    <polygon class="zone-surface" points="105,270 285,180 345,212 165,302" fill="rgba(200,135,43,0.2)" stroke="#E3A94E" stroke-width="1.8" />
+                    <polygon points="105,270 165,302 165,342 105,310" fill="rgba(140,33,34,0.42)" stroke="#E3A94E" stroke-width="1.4" />
+                    <polygon points="165,302 345,212 345,252 165,342" fill="rgba(16,36,58,0.85)" stroke="#E3A94E" stroke-width="1.4" />
+                    <!-- كاسرات شمسية عمودية -->
+                    <g stroke="rgba(250,247,240,0.45)" stroke-width="1.6">
+                      <line x1="185" y1="296" x2="185" y2="328" />
+                      <line x1="210" y1="283" x2="210" y2="315" />
+                      <line x1="235" y1="271" x2="235" y2="303" />
+                      <line x1="260" y1="258" x2="260" y2="290" />
+                      <line x1="285" y1="246" x2="285" y2="278" />
+                      <line x1="310" y1="233" x2="310" y2="265" />
+                    </g>
+                    <circle class="zone-beacon" cx="235" cy="235" r="7" />
+                    <text x="235" y="218" class="zone-svg-label" text-anchor="middle">01 • الواجهة الرئيسية</text>
+                  </g>
+
+                  <!-- ZONE 02: الجناح الأكاديمي ومعامل كيريو والعلوم -->
+                  <g class="campus-zone-node" data-zone="labs" tabindex="0" role="button" aria-label="الأجنحة الدراسية ومعامل كيريو والعلوم">
+                    <polygon class="zone-surface" points="300,175 435,112 525,158 390,221" fill="rgba(227,169,78,0.16)" stroke="#E3A94E" stroke-width="1.8" />
+                    <polygon points="390,221 525,158 525,198 390,261" fill="rgba(16,36,58,0.85)" stroke="#E3A94E" stroke-width="1.4" />
+                    <circle class="zone-beacon" cx="415" cy="166" r="7" />
+                    <text x="415" y="148" class="zone-svg-label" text-anchor="middle">02 • الفصول ومعامل كيريو</text>
+                  </g>
+
+                  <!-- ZONE 04: الملعب الخماسي الأولمبي بالنجيل الصناعي -->
+                  <g class="campus-zone-node" data-zone="field" tabindex="0" role="button" aria-label="الملعب الخماسي المطور بالنجيل الصناعي">
+                    <polygon class="zone-surface" points="475,270 615,202 700,248 560,316" fill="rgba(31,77,54,0.68)" stroke="#6DC795" stroke-width="1.8" />
+                    <line x1="545" y1="236" x2="630" y2="282" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" />
+                    <ellipse cx="587" cy="259" rx="18" ry="10" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" />
+                    <circle class="zone-beacon" cx="588" cy="259" r="7" />
+                    <text x="588" y="335" class="zone-svg-label" text-anchor="middle">04 • الملعب الأولمبي</text>
+                  </g>
+                </svg>
+
+                <!-- الصورة الواقعية المصاحبة للمنطقة المختارة -->
+                <div class="observatory-photo-pip" id="obsPhotoCard">
+                  <img
+                    src="assets/images/morning-assembly.jpg"
+                    alt="مشهد حي لمنطقة المدرسة المختارة"
+                    id="obsRealImg"
+                    width="640"
+                    height="420"
+                    loading="lazy"
+                  />
+                  <div class="obs-photo-label">
+                    <span id="obsPhotoTag">لقطة ميدانية حقيقية</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- الكارت الأبيض لمنشور الفيسبوك بالصورة والنص -->
-              <div class="fb-embed-card" id="fbActivePostCard"></div>
+              <!-- لوحة بيانات التليمترية للمنطقة والتوقيت -->
+              <aside class="observatory-hud-panel" aria-live="polite">
+                <div class="hud-panel-head">
+                  <span class="hud-zone-badge" id="obsHudCode" dir="ltr">ZONE 03 • 07:30 AM</span>
+                  <span class="hud-status-pill" id="obsHudStatus">الاصطفاف الصباحي</span>
+                </div>
 
-              <div class="fb-frame-bottom">
-                <div class="fb-Indicator-dots" id="fbDotsContainer"></div>
-                <a
-                  href="https://facebook.com/groups/alsanay2014/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="fbGroupExternalLink"
-                  class="fb-direct-btn"
-                >
-                  فتح جروب المدرسة على فيسبوك ↗
-                </a>
+                <h3 class="hud-zone-title" id="obsHudTitle">فناء الاصطفاف الصباحي وتحية العلم</h3>
+                <p class="hud-zone-desc" id="obsHudDesc"></p>
+
+                <dl class="hud-specs-list" id="obsHudSpecs"></dl>
+
+                <div class="hud-zone-pills" role="group" aria-label="اختيار سريع لمرافق المدرسة">
+                  <button type="button" class="hud-zone-chip" data-pick-zone="facade">٠١ الواجهة</button>
+                  <button type="button" class="hud-zone-chip" data-pick-zone="labs">٠٢ الفصول والمعامل</button>
+                  <button type="button" class="hud-zone-chip active" data-pick-zone="courtyard">٠٣ الفناء</button>
+                  <button type="button" class="hud-zone-chip" data-pick-zone="field">٠٤ الملعب</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. البث الحي لأحدث منشور من جروب المدرسة على فيسبوك + الأرشيف المنفصل -->
+      <section class="section-band band-alabaster" id="newsroom">
+        <div class="container">
+          <header class="section-header-editorial">
+            <div class="header-meta-row">
+              <span class="section-index-tag" dir="ltr">03 / LIVE FACEBOOK FEED</span>
+              <span class="arch-eyebrow">جلب أحدث منشور بالمدة الزمنية الحية أولاً بأول</span>
+            </div>
+            <div class="header-split-title">
+              <h2 class="arch-title">أحدث منشور من جروب المدرسة على فيسبوك</h2>
+              <div class="newsroom-controls-bar">
+                <button type="button" class="sync-action-btn" id="fbForceRefreshBtn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>
+                  <span>تحديث الآن</span>
+                </button>
+                <button type="button" class="sync-config-btn" id="openFbSyncConfigBtn">
+                  <span>ربط تلقائي / نشر منشور</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- شريط حالة المزامنة الحية -->
+          <div class="fb-live-telemetry-bar">
+            <div class="fb-telemetry-left">
+              <span class="live-pulse-ring" aria-hidden="true"></span>
+              <span id="fbSyncStatus">جاري جلب أحدث منشور من الخادم...</span>
+            </div>
+            <a
+              href="https://facebook.com/groups/alsanay2014/"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="fbGroupExternalLink"
+              class="fb-group-chip-link"
+            >
+              <span>زيارة الجروب الرسمي (alsanay2014)</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M17 7H7v10" /></svg>
+            </a>
+          </div>
+
+          <!-- بطاقة الأحدث + الأرشيف الموثق -->
+          <div class="fb-spotlight-layout">
+            <article class="fb-latest-spotlight" id="fbLatestSpotlight" aria-live="polite"></article>
+
+            <aside class="fb-archive-column" aria-label="أرشيف المنشورات السابقة">
+              <div class="archive-col-head">
+                <div>
+                  <h3>الأرشيف الموثق للجروب</h3>
+                  <span>منشورات وتكريمات موثقة سابقة</span>
+                </div>
+                <div class="news-cat-tabs" id="newsCatTabs" role="group" aria-label="تصفية أرشيف المنشورات">
+                  <button type="button" class="news-cat-btn active" data-cat="all" aria-pressed="true">الكل</button>
+                  <button type="button" class="news-cat-btn" data-cat="announcements" aria-pressed="false">البيانات</button>
+                  <button type="button" class="news-cat-btn" data-cat="honors" aria-pressed="false">التفوق</button>
+                  <button type="button" class="news-cat-btn" data-cat="activities" aria-pressed="false">الوفاء</button>
+                </div>
+              </div>
+
+              <div class="archive-list-stack" id="newsArchiveStack"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. بوصلة الطالب والمعلم الذكية والمنصات الـ 16 + عداد الحصص الحي -->
+      <section class="section-band band-sandstone" id="quick-links">
+        <div class="container">
+          <header class="section-header-editorial">
+            <div class="header-meta-row">
+              <span class="section-index-tag" dir="ltr">04 / DIGITAL COMPASS</span>
+              <span class="arch-eyebrow">البوابات الوزارية ومنصات كيريو وسبريكس والمعلمين</span>
+            </div>
+            <div class="header-split-title" id="teacher-portals">
+              <h2 class="arch-title">بوصلة الطالب والمعلم الذكية (١٦ منصة رسمية)</h2>
+              <p class="arch-lead-note">ابحث باسم المنصة أو اختر فئتك للوصول الفوري مع تتبع الحصة الجارية الآن بتوقيت المدرسة.</p>
+            </div>
+          </header>
+
+          <!-- شريط البحث + التبويبات وفق modern-web-guidance -->
+          <div class="compass-toolbar">
+            <div class="compass-search-wrap">
+              <label for="portalSearchInput" class="visually-hidden">ابحث في المنصات والخدمات التعليمية</label>
+              <svg viewBox="0 0 24 24" class="search-icon-svg" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="portalSearchInput"
+                class="compass-search-input"
+                placeholder="ابحث فوراً: كيريو، سبريكس، الثقافة المالية، بيان حالة، بنك المعرفة..."
+              />
+            </div>
+
+            <div class="portal-audience-tabs" id="portalAudienceTabs" role="tablist" aria-label="تصفية البوابات حسب الفئة">
+              <button type="button" role="tab" class="audience-tab" data-audience="all" aria-selected="true" tabindex="0">الكل (١٦)</button>
+              <button type="button" role="tab" class="audience-tab" data-audience="students" aria-selected="false" tabindex="-1">الطلاب والمنصات</button>
+              <button type="button" role="tab" class="audience-tab" data-audience="teachers" aria-selected="false" tabindex="-1">السادة المعلمون</button>
+              <button type="button" role="tab" class="audience-tab" data-audience="guides" aria-selected="false" tabindex="-1">الأدلة والجداول</button>
+            </div>
+          </div>
+
+          <div class="compass-split-body">
+            <div class="portals-results-col">
+              <div class="portals-two-tier" id="portalsGrid" role="tabpanel"></div>
+            </div>
+
+            <!-- شريط الحصة الجارية الآن + معالج كيريو السريع -->
+            <aside class="compass-utility-rail">
+              <div class="live-bell-card">
+                <div class="bell-card-head">
+                  <span class="bell-kicker">جدول اليوم الدراسي الحي</span>
+                  <strong id="bellStatusNow">طابور الصباح ٧:٣٠ ص</strong>
+                </div>
+                <ul class="bell-schedule-list" id="liveBellScheduleList"></ul>
+              </div>
+
+              <div class="qureo-quick-stepper">
+                <span class="stepper-badge">دليل كيريو السريع لأولى ثانوي</span>
+                <h3>تفعيل بيانات الذكاء الاصطناعي في ٣ خطوات</h3>
+                <ol class="stepper-mini-list">
+                  <li>سجّل بالبريد الموحد في <strong>منصة الشهادات العامة</strong>.</li>
+                  <li>اختر <strong>استلام بيانات التدريب على الذكاء الاصطناعي</strong>.</li>
+                  <li>انسخ الكود وابدأ التحديات على <strong>منصة Qureo</strong>.</li>
+                </ol>
+                <button type="button" class="stepper-open-btn" data-open-modal="qureoGuideModal">
+                  فتح الدليل التفصيلي الكامل
+                </button>
               </div>
             </aside>
           </div>
         </div>
       </section>
 
-      <!-- 5. قسم أعظم اللحظات البارزة في المدرسة (5-Photo Bento Gallery + Lightbox) -->
-      <section class="section-band band-ivory" id="highlights">
+      <!-- 05. ذاكرة الصرح ولوحة الشرف الموثقة (POLARITY SHIFT: SMOKED OBSIDIAN) -->
+      <section class="section-band band-obsidian-dark" id="highlights">
         <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">ذاكرة الصرح الموثقة</span>
-            <h2 class="arch-title">أعظم اللحظات البارزة في المدرسة</h2>
-            <div class="arch-rule"><span></span></div>
-          </div>
+          <header class="section-header-editorial header-on-dark">
+            <div class="header-meta-row">
+              <span class="section-index-tag tag-brass" dir="ltr">05 / CAMPUS ARCHIVE</span>
+              <span class="arch-eyebrow">معرض اللقطات الموثقة وإنجازات الصرح</span>
+            </div>
+            <div class="header-split-title">
+              <h2 class="arch-title">ذاكرة الصرح، الملعب الأولمبي، ولوحة الشرف</h2>
+              <p class="arch-lead-note">اضغط على أي صورة لفتح العرض السينمائي المكبر والتنقل بين كافة معالم المدرسة.</p>
+            </div>
+          </header>
 
-          <div class="moments-bento-grid" id="momentsGalleryGrid">
-            <!-- صورة 1 بانورامية كبرى -->
-            <figure class="bento-moment span-8" data-lightbox-index="0" tabindex="0" role="button">
-              <img
-                src="assets/images/morning-assembly.jpg"
-                alt="الاصطفاف الصباحي المهيب وتحية العلم"
-                width="1280"
-                height="960"
-                loading="lazy"
-              />
-              <span class="moment-ribbon ribbon-navy">طابور الصباح وتحية العلم</span>
-              <figcaption>
-                <h3>الاصطفاف الصباحي المهيب في فناء المدرسة</h3>
-                <p>مئات الطلاب في صفوف منتظمة كل صباح بحضور إدارة المدرسة وهيئة التدريس (اضغط للتكبير).</p>
-              </figcaption>
-            </figure>
+          <div class="moments-bento-grid" id="momentsGalleryGrid"></div>
 
-            <!-- صورة 2 طولية للقيادة -->
-            <figure class="bento-moment span-4" data-lightbox-index="1" tabindex="0" role="button">
-              <img
-                src="assets/images/principal.jpg"
-                alt="مدير المدرسة وسط أبنائه الطلاب وأمام علم مصر"
-                width="692"
-                height="1280"
-                loading="lazy"
-              />
-              <span class="moment-ribbon ribbon-maroon">القدوة والانتماء</span>
-              <figcaption>
-                <h3>القيادة المدرسية وسط الطلاب</h3>
-                <p>تلاحم تربوي ووطني خلف علم جمهورية مصر العربية.</p>
-              </figcaption>
-            </figure>
-
-            <!-- صورة 3 الملعب الخماسي -->
-            <figure class="bento-moment span-4" data-lightbox-index="2" tabindex="0" role="button">
-              <img
-                src="assets/images/sports-field.jpg"
-                alt="الملعب الخماسي النجيل الصناعي والجدارية الرياضية"
-                width="1280"
-                height="960"
-                loading="lazy"
-              />
-              <span class="moment-ribbon ribbon-gold">الطفرة الرياضية</span>
-              <figcaption>
-                <h3>الملعب الخماسي النجيل الصناعي</h3>
-                <p>ملعب قانوني مطور تحيط به جدارية الألعاب الأولمبية بألوان علم مصر.</p>
-              </figcaption>
-            </figure>
-
-            <!-- صورة 4 واجهة المدرسة -->
-            <figure class="bento-moment span-4" data-lightbox-index="3" tabindex="0" role="button">
-              <img
-                src="assets/images/school-facade.jpg"
-                alt="واجهة مدرسة بني مزار الثانوية الجديدة بنين وعلم مصر"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-              <span class="moment-ribbon ribbon-navy">شموخ معماري</span>
-              <figcaption>
-                <h3>واجهة المدرسة تتزين بعلم مصر</h3>
-                <p>المبنى الرئيسي للصرح التعليمي بمنطقة شرق المحطة ببني مزار.</p>
-              </figcaption>
-            </figure>
-
-            <!-- صورة 5 الحرم والمباني -->
-            <figure class="bento-moment span-4" data-lightbox-index="4" tabindex="0" role="button">
-              <img
-                src="assets/images/school-campus.jpg"
-                alt="المباني الدراسية والفناء الواسع للمدرسة"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-              <span class="moment-ribbon ribbon-gold">البيئة التعليمية</span>
-              <figcaption>
-                <h3>تكامل الأجنحة الدراسية والفناء</h3>
-                <p>مبانٍ فسيحة توفر التهوية والإضاءة المثالية للفصول والمعامل.</p>
-              </figcaption>
-            </figure>
-          </div>
+          <!-- شريط التكريمات الموثق -->
+          <div class="honors-showcase-strip" id="honorsLedgerStrip"></div>
         </div>
       </section>
 
-      <!-- 6. قسم روابط وخدمات المعلمين والطلاب وبوابات الوزارة والذكاء الاصطناعي -->
-      <section class="section-band band-sandstone" id="quick-links">
+      <!-- 06. الكادر الأكاديمي والمقر الجغرافي والأسئلة الشائعة -->
+      <section class="section-band band-limestone" id="teachers">
         <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">منظومة الخدمات والمنصات التعليمية</span>
-            <h2 class="arch-title">روابط وخدمات المعلمين والطلاب ومنصات الوزارة</h2>
-            <div class="arch-rule"><span></span></div>
+          <header class="section-header-editorial">
+            <div class="header-meta-row">
+              <span class="section-index-tag" dir="ltr">06 / FACULTY LEDGER</span>
+              <span class="arch-eyebrow">الهيكل الإداري وأسر المواد الدراسية</span>
+            </div>
+            <h2 class="arch-title">هيئة التدريس والقيادات الأكاديمية</h2>
+          </header>
+
+          <!-- الهرم التنظيمي القيادي -->
+          <div class="org-hierarchy-box">
+            <div class="org-tier-top">
+              <div class="org-leader-pill">
+                <span class="org-tier-badge">القيادة العليا</span>
+                <strong>مدير المدرسة</strong>
+                <span>الإشراف العام والقيادة التربوية</span>
+              </div>
+            </div>
+            <div class="org-stem" aria-hidden="true"></div>
+            <div class="org-tier-deputies" id="deputiesGrid"></div>
           </div>
 
-          <!-- بوابات السادة المعلمين (الكادر والترقيات وصحيفة الأحوال والحساب الموحد) -->
-          <div class="portals-category-header" id="teacher-portals">
-            <h3 class="portals-group-title">بوابات وخدمات السادة المعلمين (كادر المعلم، الترقيات، وبيان الحالة)</h3>
+          <div class="teachers-toolbar">
+            <p class="toolbar-note">تصفية حسب أسرة المادة:</p>
+            <div class="dept-filter-pills" id="deptTabs" role="tablist" aria-label="أقسام هيئة التدريس"></div>
           </div>
 
-          <div class="quick-portals-grid" style="margin-bottom: 2rem;">
-            <!-- 1. منصة ترقيات كادر المعلم - الأكاديمية المهنية للمعلمين -->
-            <a
-              href="https://academy.emis.gov.eg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-maroon"
-            >
-              <div>
-                <span class="portal-badge">ترقيات الكادر 🎖️</span>
-                <span class="tile-label">منصة ترقيات كادر المعلم (الأكاديمية المهنية)</span>
-              </div>
-              <span class="tile-sub">منصة التدريب والترقي عن بُعد واختبارات كادر المعلمين ↗</span>
-            </a>
-
-            <!-- 2. صحيفة أحوال المعلم الإلكترونية -->
-            <a
-              href="https://teacher.emis.gov.eg/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-navy"
-            >
-              <div>
-                <span class="portal-badge">بيان حالة إلكتروني 📄</span>
-                <span class="tile-label">صحيفة أحوال المعلم (بيان حالة موظف)</span>
-              </div>
-              <span class="tile-sub">طباعة واستخراج بيان الحالة الوظيفية المعتمد من الوزارة ↗</span>
-            </a>
-
-            <!-- 3. البريد الإلكتروني الموحد للمعلم -->
-            <a
-              href="https://office365.emis.gov.eg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">حساب المعلم 📧</span>
-                <span class="tile-label">الحساب الإلكتروني الموحد للمعلم (Office 365)</span>
-              </div>
-              <span class="tile-sub">تفعيل البريد الموحد للمعلمين وتحميل تطبيقات مايكروسوفت ↗</span>
-            </a>
-
-            <!-- 4. بوابة تسجيل وتدريب المعلمين والكوادر -->
-            <a
-              href="https://moe-register.emis.gov.eg/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">تدريب إلكتروني 💻</span>
-                <span class="tile-label">بوابة تدريب المعلمين والشهادات العامة</span>
-              </div>
-              <span class="tile-sub">تسجيل ومتابعة الدورات التدريبية والتطوير التكنولوجي ↗</span>
-            </a>
-          </div>
-
-          <!-- بوابات الطلاب والمنصات الوزارية والذكاء الاصطناعي -->
-          <div class="portals-category-header">
-            <h3 class="portals-group-title">بوابات الطلاب والمنصات الوزارية والذكاء الاصطناعي</h3>
-          </div>
-
-          <div class="quick-portals-grid">
-            <!-- 1. منصة كيريو للبرمجة والذكاء الاصطناعي -->
-            <a
-              href="https://me-portal.qureo.education/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-maroon"
-            >
-              <div>
-                <span class="portal-badge">منصة معتمدة 🤖</span>
-                <span class="tile-label">منصة كيريو (Qureo) للذكاء الاصطناعي</span>
-              </div>
-              <span class="tile-sub">بوابة التدريب والبرمجة لطلاب أولى ثانوي ↗</span>
-            </a>
-
-            <!-- 2. منصة الثقافة المالية SPRIX -->
-            <a
-              href="https://egy.app.spx-learning-square.com/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-maroon"
-            >
-              <div>
-                <span class="portal-badge">مقرر وزاري 📈</span>
-                <span class="tile-label">منصة الثقافة المالية المصرية</span>
-              </div>
-              <span class="tile-sub">منظومة SPRIX Learning Square المصرية ↗</span>
-            </a>
-
-            <!-- 3. بوابة سبريكس العامة -->
-            <a
-              href="https://sprixportal.jp/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-navy"
-            >
-              <div>
-                <span class="portal-badge">شراكة يابانية 🌐</span>
-                <span class="tile-label">بوابة سبريكس التعليمية (SPRIX JP)</span>
-              </div>
-              <span class="tile-sub">البوابة الدولية لاختبارات ومسابقات TOFAS ↗</span>
-            </a>
-
-            <!-- 4. استمارة بيانات وتدريب المعلمين والطلاب -->
-            <a
-              href="https://moe-register.emis.gov.eg/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">استلام الأكواد 🔑</span>
-                <span class="tile-label">استمارة التدريب وبيانات الطلاب</span>
-              </div>
-              <span class="tile-sub">استلام يوزر وباسورد كيريو بالبريد الموحد ↗</span>
-            </a>
-
-            <!-- 5. البريد المدرسي الموحد -->
-            <a
-              href="https://office365.emis.gov.eg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">حساب الطالب والخدمات 📧</span>
-                <span class="tile-label">الحساب المدرسي الإلكتروني الموحد</span>
-              </div>
-              <span class="tile-sub">تفعيل حسابات Office 365 والمنصات الوزارية ↗</span>
-            </a>
-
-            <!-- 6. بنك المعرفة المصري -->
-            <a
-              href="https://www.ekb.eg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">المكتبة الرقمية 📚</span>
-                <span class="tile-label">بنك المعرفة المصري (EKB)</span>
-              </div>
-              <span class="tile-sub">المناهج التفاعلية والمراجعات الوزارية المعتمدة ↗</span>
-            </a>
-
-            <!-- 7. بوابة وزارة التربية والتعليم -->
-            <a
-              href="https://moe.gov.eg"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">الوزارة 🏛️</span>
-                <span class="tile-label">بوابة وزارة التربية والتعليم</span>
-              </div>
-              <span class="tile-sub">القرارات الوزارية والنماذج الاسترشادية للامتحانات ↗</span>
-            </a>
-
-            <!-- 8. المكتبة التعليمية الرقمية -->
-            <a
-              href="https://ellibrary.moe.gov.eg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="portal-tile tile-gold"
-            >
-              <div>
-                <span class="portal-badge">الكتب والكتيبات 📖</span>
-                <span class="tile-label">المكتبة الإلكترونية للمناهج</span>
-              </div>
-              <span class="tile-sub">تحميل الكتب المدرسية والتقييمات الأسبوعية ↗</span>
-            </a>
-
-            <!-- 9. دليل خطوات كيريو وسبريكس -->
-            <button
-              type="button"
-              class="portal-tile tile-maroon"
-              data-open-modal="qureoGuideModal"
-            >
-              <div>
-                <span class="portal-badge">إرشادات تفصيلية ℹ️</span>
-                <span class="tile-label">دليل الدخول لمنصات كيريو وسبريكس</span>
-              </div>
-              <span class="tile-sub">شرح خطوة بخطوة بالصور لاستلام البيانات وتفعيل الحساب</span>
-            </button>
-
-            <!-- 10. نتائج الامتحانات والتقييمات -->
-            <button
-              type="button"
-              class="portal-tile tile-navy"
-              data-open-modal="examsModal"
-            >
-              <div>
-                <span class="portal-badge">شؤون الامتحانات 📝</span>
-                <span class="tile-label">نتائج الامتحانات والتقييمات</span>
-              </div>
-              <span class="tile-sub">مواعيد التقييمات الأسبوعية والشهرية لجميع الصفوف</span>
-            </button>
-
-            <!-- 11. جداول الحصص واليوم الدراسي -->
-            <button
-              type="button"
-              class="portal-tile tile-navy"
-              data-open-modal="scheduleModal"
-            >
-              <div>
-                <span class="portal-badge">الجدول المدرسي 🕢</span>
-                <span class="tile-label">مواعيد الحصص وطابور الصباح</span>
-              </div>
-              <span class="tile-sub">التوقيتات الرسمية للحصص والفسحة والنشاط الرياضي</span>
-            </button>
-
-            <!-- 12. لوحة شرف أوائل المدرسة -->
-            <button
-              type="button"
-              class="portal-tile tile-navy"
-              data-open-modal="honorModal"
-            >
-              <div>
-                <span class="portal-badge">لوحة الشرف 🏆</span>
-                <span class="tile-label">أوائل المدرسة والمتفوقين</span>
-              </div>
-              <span class="tile-sub">تكريم الفرسان المتفوقين في الأنشطة والشهادة الثانوية</span>
-            </button>
-          </div>
+          <div class="faculty-ledger-grid" id="teachersGrid" role="tabpanel" aria-labelledby="deptTabAll"></div>
         </div>
       </section>
 
-      <!-- 7. قسم موقع المدرسة بشرق المحطة وبيانات التواصل الرسمي -->
-      <section class="section-band band-ivory" id="location">
+      <!-- 07. المقر الجغرافي بشرق المحطة والأسئلة الشائعة -->
+      <section class="section-band band-sandstone" id="location">
         <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">العنوان والتواصل المؤسسي المعتمد</span>
-            <h2 class="arch-title">موقع المدرسة والتواصل الرسمي</h2>
-            <div class="arch-rule"><span></span></div>
-          </div>
+          <header class="section-header-editorial">
+            <div class="header-meta-row">
+              <span class="section-index-tag" dir="ltr">07 / LOCATION & FAQ</span>
+              <span class="arch-eyebrow">العنوان الدقيق ومواعيد الاستقبال والاستفسارات</span>
+            </div>
+            <h2 class="arch-title">موقع المدرسة بشرق المحطة والأسئلة الشائعة</h2>
+          </header>
 
-          <div class="location-master-card surface-card">
+          <div class="location-master-card">
             <div class="location-info-col">
               <div class="loc-header-box">
-                <img src="assets/images/logo.jpg" alt="شعار المدرسة" class="crest-blend" width="56" height="56" />
+                <img src="assets/images/logo.jpg" alt="شعار المدرسة" class="loc-crest-img" width="56" height="56" loading="lazy" />
                 <div>
                   <h3>مدرسة بني مزار الثانوية الجديدة بنين</h3>
                   <span>شرق المحطة — مركز ومدينة بني مزار — محافظة المنيا</span>
                 </div>
               </div>
 
-              <div class="loc-specs-grid">
-                <div class="loc-spec">
-                  <strong>📍 العنوان الجغرافي الدقيق</strong>
-                  <p>محافظة المنيا — مدينة بني مزار — منطقة شرق المحطة (بالقرب من محطة سكة حديد بني مزار).</p>
+              <dl class="loc-specs-ledger">
+                <div class="loc-spec-row">
+                  <dt>العنوان الجغرافي الدقيق</dt>
+                  <dd>محافظة المنيا — مدينة بني مزار — منطقة شرق المحطة (بالقرب من محطة سكة حديد بني مزار).</dd>
                 </div>
-                <div class="loc-spec">
-                  <strong>🕢 مواعيد اليوم الدراسي الرسمية</strong>
-                  <p>الأحد إلى الخميس — يبدأ الاصطفاف الصباحي الساعة 7:30 صباحاً مع تحية علم مصر والإذاعة المدرسية.</p>
+                <div class="loc-spec-row">
+                  <dt>مواعيد اليوم الدراسي الرسمية</dt>
+                  <dd>الأحد إلى الخميس — يبدأ الاصطفاف الصباحي الساعة ٧:٣٠ صباحاً مع تحية علم مصر والإذاعة المدرسية.</dd>
                 </div>
-                <div class="loc-spec">
-                  <strong>🏛️ الإشراف الإداري والتعليمي</strong>
-                  <p>مديرية التربية والتعليم بالمنيا — إدارة بني مزار التعليمية — قسم التعليم الثانوي العام.</p>
+                <div class="loc-spec-row">
+                  <dt>استقبال أولياء الأمور والمراجعات</dt>
+                  <dd>تستقبل إدارة المدرسة والسادة الوكلاء أولياء الأمور عقب طابور الصباح والحصة الأولى لمتابعة شؤون الطلاب.</dd>
                 </div>
-              </div>
+              </dl>
 
-              <!-- بطاقات التوجيه والتواصل المؤسسي المعتمد -->
-              <div class="institutional-contact-cards">
-                <div class="inst-card">
-                  <h4>👥 استقبال أولياء الأمور والمراجعات المدرسية</h4>
-                  <p>
-                    تستقبل إدارة المدرسة والسادة الوكلاء أولياء الأمور الكرام لمتابعة مستوى أبنائهم الدراسي وسجلات الغياب والتقييمات، وذلك عقب انتهاء طابور الصباح والحصة الأولى.
-                  </p>
-                </div>
-
-                <div class="inst-card">
-                  <h4>🌐 المجتمع الرقمي المباشر عبر فيسبوك</h4>
-                  <p>
-                    يتم نشر كافة الجداول والبيانات الرسمية والقرارات وأسماء الأوائل لحظة بلحظة عبر جروب المدرسة المعتمد:
-                  </p>
-                  <a
-                    href="https://facebook.com/groups/alsanay2014/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inst-card-cta"
-                  >
-                    الانضمام لجروب المدرسة على فيسبوك (alsanay2014) ↗
-                  </a>
-                </div>
+              <div class="loc-actions-row">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=مدرسة+بني+مزار+الثانوية+بنين+الجديدة+المنيا"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-arch btn-crimson-solid"
+                >
+                  <span>الاتجاهات عبر خرائط جوجل</span>
+                </a>
+                <a
+                  href="https://facebook.com/groups/alsanay2014/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-arch btn-ink-outline"
+                >
+                  <span>جروب فيسبوك الرسمي</span>
+                </a>
               </div>
             </div>
 
@@ -1027,65 +816,18 @@
                   loading="lazy"
                 ></iframe>
               </div>
-              <div class="map-caption-bar">
-                <span>📍 شرق المحطة — مدينة بني مزار، المنيا</span>
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=مدرسة+بني+مزار+الثانوية+بنين+الجديدة+المنيا"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="map-gmaps-btn"
-                >
-                  فتح الاتجاهات في خرائط جوجل ↗
-                </a>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 8. قسم الأسئلة الشائعة والأكثر بحثاً (FAQ Accordion مع Schema) -->
-      <section class="section-band band-sandstone" id="faq">
-        <div class="container">
-          <div class="section-header-arch">
-            <span class="arch-eyebrow">استفسارات الطلاب وأولياء الأمور</span>
-            <h2 class="arch-title">الأسئلة الشائعة والأكثر بحثاً</h2>
-            <div class="arch-rule"><span></span></div>
-          </div>
-
-          <div class="faq-accordion-list">
-            <details class="faq-item" open>
-              <summary class="faq-summary">أين تقع مدرسة بني مزار الثانوية الجديدة بنين شرق المحطة؟</summary>
-              <div class="faq-body">
-                تقع المدرسة في قلب مدينة بني مزار بمحافظة المنيا، في منطقة <strong>شرق المحطة</strong> على بُعد خطوات من محطة قطار بني مزار، وهي تتبع إدارة بني مزار التعليمية ومديرية التربية والتعليم بالمنيا.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-summary">ما هي مواعيد حضور الطلاب وطابور الصباح؟</summary>
-              <div class="faq-body">
-                يبدأ الاصطفاف الصباحي اليومي لجميع طلاب الصفوف الأول والثاني والثالث الثانوي في تمام الساعة <strong>7:30 صباحاً</strong>، ويشمل مراسم تحية علم مصر والإذاعة المدرسية والتفتيش على الانضباط والزي المدرسي الموحد.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-summary">كيف يمكن لطلاب الصف الأول الثانوي استلام بيانات منصة كيريو (Qureo) للذكاء الاصطناعي؟</summary>
-              <div class="faq-body">
-                يقوم الطالب بالدخول أولاً إلى <a href="https://moe-register.emis.gov.eg/login" target="_blank" rel="noopener noreferrer">بوابة الشهادات العامة والتسجيل الإلكتروني الوزاري ↗</a> باستخدام البريد الإلكتروني المدرسي الموحد، ثم الضغط على تدريب الذكاء الاصطناعي لاستلام اسم المستخدم وكلمة المرور الخاصة بمنصة <a href="https://me-portal.qureo.education/login" target="_blank" rel="noopener noreferrer">كيريو (Qureo) ↗</a>.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-summary">أين تنشر المدرسة أحدث الجداول وقوائم الأوائل والبيانات العاجلة؟</summary>
-              <div class="faq-body">
-                تنشر كافة التنبيهات والقرارات فور صدورها عبر قسم أحدث المنشورات في هذه البوابة الرسمية، بالتزامن مع <a href="https://facebook.com/groups/alsanay2014/" target="_blank" rel="noopener noreferrer">جروب فيسبوك المعتمد للمدرسة (alsanay2014) ↗</a> ولوحة الإعلانات بمدخل المدرسة الرئيسي.
-              </div>
-            </details>
+          <div class="faq-block-wrap" id="faq">
+            <h3 class="faq-sub-heading">الأسئلة الأكثر تكراراً بين الطلاب وأولياء الأمور</h3>
+            <div class="faq-accordion-list" id="faqList"></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- الفوتر المؤسسي الرسمي -->
+    <!-- الفوتر السيادي -->
     <footer class="institutional-footer">
       <div class="container footer-top-grid">
         <div class="footer-col-brand">
@@ -1097,7 +839,7 @@
             </div>
           </div>
           <p>
-            البوابة الرسمية للتعريف بالمدرسة، هيئتها التدريسية، أنشطتها الطلابية والرياضية، ومتابعة أحدث المنشورات والبيانات الرسمية لخدمة أبنائنا الطلاب وأولياء الأمور.
+            البوابة الرسمية للتعريف بالمدرسة، مرصدها المعماري التفاعلي، هيئتها التدريسية، ومتابعة أحدث منشورات جروب فيسبوك لخدمة أبنائنا الطلاب وأولياء الأمور.
           </p>
         </div>
 
@@ -1105,11 +847,11 @@
           <h4>أقسام البوابة</h4>
           <ul>
             <li><a href="#principal">كلمة مدير المدرسة</a></li>
-            <li><a href="#about">ماذا عن المدرسة</a></li>
+            <li><a href="#observatory">المرصد المعماري الحي</a></li>
+            <li><a href="#newsroom">أحدث منشور فيسبوك</a></li>
+            <li><a href="#quick-links">بوصلة المنصات الـ ١٦</a></li>
+            <li><a href="#highlights">ذاكرة الصرح ولوحة الشرف</a></li>
             <li><a href="#teachers">تدرج هيئة التدريس</a></li>
-            <li><a href="#newsroom">أحدث منشورات فيسبوك</a></li>
-            <li><a href="#highlights">أعظم اللحظات البارزة</a></li>
-            <li><a href="#quick-links">خدمات المعلمين والطلاب</a></li>
             <li><a href="#location">موقع المدرسة</a></li>
             <li><a href="#faq">الأسئلة الشائعة</a></li>
           </ul>
@@ -1120,7 +862,12 @@
           <p><strong>المديرية:</strong> التربية والتعليم بمحافظة المنيا</p>
           <p><strong>الإدارة:</strong> إدارة بني مزار التعليمية</p>
           <p><strong>المقر:</strong> شرق المحطة — مدينة بني مزار</p>
-          <p><strong>الجروب الرسمي:</strong> <a href="https://facebook.com/groups/alsanay2014/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-400)">alsanay2014 ↗</a></p>
+          <p>
+            <strong>الجروب الرسمي:</strong>
+            <a href="https://facebook.com/groups/alsanay2014/" target="_blank" rel="noopener noreferrer" class="footer-ext-link">
+              alsanay2014
+            </a>
+          </p>
         </div>
       </div>
 
@@ -1129,46 +876,96 @@
       </div>
     </footer>
 
-    <!-- النوافذ المنبثقة القياسية (<dialog>) للصور المكبرة وخدمات الطلاب والمعلمين -->
-    <dialog
-      class="institutional-dialog lightbox-dialog"
-      id="lightboxDialog"
-      closedby="any"
-      aria-labelledby="lightboxTitle"
-    >
+    <!-- نافذة Lightbox للصور -->
+    <dialog class="institutional-dialog lightbox-dialog" id="lightboxDialog" closedby="any" aria-labelledby="lightboxTitle">
       <div class="dialog-inner lightbox-inner">
-        <button type="button" class="dialog-close-btn" data-close-dialog aria-label="إغلاق">✕</button>
+        <form method="dialog" class="dialog-close-form">
+          <button type="submit" class="dialog-close-btn" aria-label="إغلاق" autofocus>×</button>
+        </form>
         <div class="lightbox-stage">
-          <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="الصورة السابقة">‹</button>
+          <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="الصورة السابقة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
           <img src="" alt="" id="lightboxImg" />
-          <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="الصورة التالية">›</button>
+          <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="الصورة التالية">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
         </div>
         <div class="lightbox-caption-bar">
           <div>
-            <strong id="lightboxTitle"></strong>
+            <h2 id="lightboxTitle" class="lightbox-heading"></h2>
             <p id="lightboxDesc"></p>
           </div>
-          <span id="lightboxCounter" class="lb-counter"></span>
+          <span id="lightboxCounter" class="lb-counter mono-tag" dir="ltr"></span>
         </div>
       </div>
     </dialog>
 
-    <dialog
-      class="institutional-dialog info-dialog"
-      id="portalInfoDialog"
-      closedby="any"
-      aria-labelledby="infoDialogTitle"
-    >
+    <!-- نافذة التفاصيل والأدلة -->
+    <dialog class="institutional-dialog info-dialog" id="portalInfoDialog" closedby="any" aria-labelledby="infoDialogTitle">
       <div class="dialog-inner">
         <div class="info-dialog-header">
-          <h3 id="infoDialogTitle">خدمة الطلاب</h3>
-          <button type="button" class="dialog-close-btn" data-close-dialog aria-label="إغلاق">✕</button>
+          <h2 id="infoDialogTitle">خدمة الطلاب</h2>
+          <form method="dialog" class="dialog-close-form">
+            <button type="submit" class="dialog-close-btn" aria-label="إغلاق" autofocus>×</button>
+          </form>
         </div>
         <div class="info-dialog-body" id="infoDialogBody"></div>
       </div>
     </dialog>
 
-    <script src="app.js?v=5"></script>
-    <script src="animations.js?v=2"></script>
+    <!-- نافذة إعداد المزامنة التلقائية والنشر السريع لجروب المدرسة -->
+    <dialog class="institutional-dialog info-dialog" id="fbSyncConfigDialog" closedby="any" aria-labelledby="fbSyncDialogTitle">
+      <div class="dialog-inner">
+        <div class="info-dialog-header">
+          <h2 id="fbSyncDialogTitle">مزامنة أحدث منشور من فيسبوك + النشر الفوري</h2>
+          <form method="dialog" class="dialog-close-form">
+            <button type="submit" class="dialog-close-btn" aria-label="إغلاق" autofocus>×</button>
+          </form>
+        </div>
+        <div class="info-dialog-body">
+          <div class="sync-dialog-section">
+            <h3>١. الربط التلقائي المستمر عبر RSS / JSON Feed (كل ١٥ دقيقة)</h3>
+            <p>
+              أدخل رابط تغذية RSS أو JSON الخاص بجروب المدرسة (مثل RSS.app أو FetchRSS)، وسيجلب الخادم <code>/api/fb-latest</code> أحدث منشور وصوره تلقائياً:
+            </p>
+            <div class="sync-input-row">
+              <input
+                type="url"
+                id="rssFeedUrlInput"
+                class="sync-field-input"
+                dir="ltr"
+                placeholder="https://rss.app/feeds/example.xml"
+              />
+              <button type="button" class="btn-arch btn-crimson-solid" id="saveAndSyncRssBtn">اختبار وحفظ</button>
+            </div>
+            <p class="sync-helper-note" id="rssSyncFeedback"></p>
+          </div>
+
+          <hr class="modal-rule" />
+
+          <div class="sync-dialog-section">
+            <h3>٢. إضافة / معاينة منشور سريع على المتصفح وتصديره لملف التغذية</h3>
+            <p>
+              يمكنك لصق رابط أي منشور أو إدخال عنوانه ونصه لتجربته فوراً في واجهة «أحدث منشور» ونسخ كود التحديث لإضافته إلى <code>data/fb-feed.json</code>:
+            </p>
+            <div class="sync-form-grid">
+              <input type="url" id="quickPostLinkInput" class="sync-field-input" dir="ltr" placeholder="رابط المنشور على فيسبوك (اختياري)" />
+              <input type="text" id="quickPostTitleInput" class="sync-field-input" placeholder="عنوان المنشور الرسمي" />
+              <textarea id="quickPostBodyInput" class="sync-field-textarea" rows="3" placeholder="نص المنشور الكامل..."></textarea>
+              <input type="url" id="quickPostImgInput" class="sync-field-input" dir="ltr" placeholder="رابط صورة المنشور (HTTPS أو assets/images/...)" />
+              <div class="sync-actions-split">
+                <button type="button" class="btn-arch btn-brass" id="previewQuickPostBtn">عرض الآن كأحدث منشور</button>
+                <button type="button" class="btn-arch btn-ink-outline" id="copyQuickPostJsonBtn">نسخ كود JSON للتثبيت</button>
+              </div>
+              <p class="sync-helper-note" id="quickPostFeedback"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js?v=7"></script>
+    <script src="animations.js?v=4"></script>
   </body>
 </html>

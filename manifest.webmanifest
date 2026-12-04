@@ -4,8 +4,8 @@
   "description": "البوابة الرسمية لمدرسة بني مزار الثانوية الجديدة بنين (شرق المحطة) — إدارة بني مزار التعليمية بمحافظة المنيا",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#081523",
-  "theme_color": "#0f2336",
+  "background_color": "#0A1624",
+  "theme_color": "#0A1624",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
