@@ -2760,17 +2760,172 @@ dialog.institutional-dialog::backdrop {
 }
 
 /* ==========================================================================
-   11. الحركات والأداء الآمن (Compositor-only + Reduced Motion)
+   11. الحركات والأداء الآمن (Compositor-only + Stagger + Reduced Motion)
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes beacon-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.38);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes dialog-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* دخول متتابع لعناصر الهيرو */
+  .hero-stage.hero-animate .hero-kicker-row {
+    animation: hero-reveal-up 0.6s var(--ease-editorial) 0.04s both;
+  }
+  .hero-stage.hero-animate .hero-title {
+    animation: hero-reveal-up 0.68s var(--ease-editorial) 0.12s both;
+  }
+  .hero-stage.hero-animate .hero-subtitle {
+    animation: hero-reveal-up 0.68s var(--ease-editorial) 0.22s both;
+  }
+  .hero-stage.hero-animate .hero-cta-row {
+    animation: hero-reveal-up 0.68s var(--ease-editorial) 0.3s both;
+  }
+  .hero-stage.hero-animate .hero-viewport-panel {
+    animation: hero-panel-in 0.78s var(--ease-editorial) 0.18s both;
+  }
+  .hero-stage.hero-animate .metric-ledger-cell {
+    animation: hero-reveal-up 0.55s var(--ease-editorial) calc(0.32s + var(--stagger-index, 0) * 65ms) both;
+  }
+
+  /* ظهور متتابع عند التمرير (Scroll Reveal + Stagger) */
   .reveal-ready {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.55s var(--ease-editorial), transform 0.55s var(--ease-editorial);
+    transform: translateY(18px);
+    transition:
+      opacity 0.58s var(--ease-editorial) calc(var(--stagger-index, 0) * 55ms),
+      transform 0.58s var(--ease-editorial) calc(var(--stagger-index, 0) * 55ms);
+    will-change: opacity, transform;
   }
   .reveal-ready.is-visible {
     opacity: 1;
     transform: translateY(0);
+    will-change: auto;
+  }
+
+  /* نبض المؤشرات الحية */
+  .pulse-dot,
+  .breaking-beacon,
+  .live-pulse-ring {
+    animation: beacon-pulse 2.2s ease-in-out infinite;
+  }
+  .campus-zone-node.active .zone-beacon {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: beacon-pulse 2s ease-in-out infinite;
+  }
+
+  /* تفاعلات الكروت والأزرار (Hover Micro-interactions) */
+  .btn-arch .btn-arrow-box svg,
+  .portal-pill-go svg,
+  .portal-icon-arrow svg,
+  .faculty-more-btn svg {
+    transition: transform 0.25s var(--ease-editorial);
+  }
+  .btn-arch:hover .btn-arrow-box svg,
+  .portal-spotlight:hover .portal-pill-go svg,
+  .portal-ledger-row:hover .portal-icon-arrow svg,
+  .faculty-more-btn:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .metric-ledger-cell,
+  .v-pillar-row,
+  .honor-ledger-card,
+  .org-deputy-card,
+  .faculty-card,
+  .archive-post-card {
+    transition:
+      transform 0.26s var(--ease-editorial),
+      border-color 0.24s ease,
+      box-shadow 0.26s var(--ease-editorial),
+      background-color 0.22s ease;
+  }
+
+  .metric-ledger-cell:hover {
+    transform: translateY(-2px);
+    border-color: rgba(227, 169, 78, 0.55);
+  }
+
+  .v-pillar-row:hover {
+    transform: translateX(-4px);
+    border-color: var(--brass-500);
+  }
+
+  .portal-spotlight:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brass-500);
+  }
+
+  .faculty-card:hover,
+  .honor-ledger-card:hover,
+  .org-deputy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brass-500);
+  }
+
+  .faculty-avatar-inner {
+    transition: transform 0.28s var(--ease-editorial), background-color 0.25s ease;
+  }
+  .faculty-card:hover .faculty-avatar-inner {
+    transform: scale(1.06);
+  }
+
+  .faculty-more-btn {
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .principal-portrait-plate img {
+    transition: transform 0.55s var(--ease-editorial);
+  }
+  .principal-portrait-plate:hover img {
+    transform: scale(1.025);
+  }
+
+  dialog.institutional-dialog[open] {
+    animation: dialog-pop-in 0.32s var(--ease-editorial) both;
   }
 }
 
@@ -2780,6 +2935,11 @@ dialog.institutional-dialog::backdrop {
   }
   .scroll-progress-bar {
     display: none;
+  }
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
