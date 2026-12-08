@@ -2535,6 +2535,16 @@ a {
   text-align: center;
 }
 
+.footer-credits {
+  margin-block-start: 0.4rem;
+  font-size: 0.84rem;
+  color: #cdd8e6;
+}
+
+.footer-credits strong {
+  color: var(--brass-400);
+}
+
 /* ==========================================================================
    10. النوافذ المنبثقة (<dialog closedby="any">) + منع تمرير الخلفية
    ========================================================================== */
