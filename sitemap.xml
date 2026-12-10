@@ -3,28 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bany-mazar-high-school.vercel.app/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/logo.jpg</image:loc>
-      <image:title>شعار مدرسة بني مزار الثانوية الجديدة بنين</image:title>
+      <image:title>شعار مدرسة بني مزار الثانوية الجديدة بنين — ثانوية بني مزار بنين</image:title>
       <image:caption>الشعار الرسمي لمدرسة بني مزار الثانوية الجديدة بنين شرق المحطة</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/school-facade.jpg</image:loc>
-      <image:title>واجهة مدرسة بني مزار الثانوية الجديدة بنين</image:title>
+      <image:title>واجهة مدرسة بني مزار الثانوية الجديدة بنين — ثانوية شرق المحطة</image:title>
       <image:caption>المبنى الرئيسي وعلم جمهورية مصر العربية</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/morning-assembly.jpg</image:loc>
-      <image:title>طابور الصباح بمدرسة بني مزار الثانوية الجديدة بنين</image:title>
+      <image:title>طابور الصباح بمدرسة بني مزار الثانوية الجديدة بنين (ثانوية بني مزار)</image:title>
       <image:caption>الاصطفاف الصباحي وتحية العلم في فناء المدرسة</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/sports-field.jpg</image:loc>
-      <image:title>الملعب الخماسي بالنجيل الصناعي</image:title>
-      <image:caption>الملعب الرياضي المطور بالمدرسة</image:caption>
+      <image:title>الملعب الخماسي بالنجيل الصناعي — ثانوية بني مزار بنين</image:title>
+      <image:caption>الملعب الرياضي المطور بمدرسة بني مزار الثانوية الجديدة بنين</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/principal.jpg</image:loc>
@@ -34,7 +34,17 @@
     <image:image>
       <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/school-campus.jpg</image:loc>
       <image:title>فناء وأجنحة مدرسة بني مزار الثانوية الجديدة بنين</image:title>
-      <image:caption>الأجنحة الدراسية والفناء الواسع</image:caption>
+      <image:caption>الأجنحة الدراسية والفناء الواسع بثانوية بني مزار</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/facebook/fb-post-attendance.jpg</image:loc>
+      <image:title>بيان وإخطار شؤون الطلاب — ثانوية بني مزار بنين</image:title>
+      <image:caption>وثيقة إخطار الغياب الرسمي الصادرة من مدرسة بني مزار الثانوية الجديدة بنين</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bany-mazar-high-school.vercel.app/assets/images/facebook/fb-post-award.jpg</image:loc>
+      <image:title>تكريم المركز الأول في ثانوية بني مزار بنين</image:title>
+      <image:caption>تتويج مدرسة بني مزار الثانوية الجديدة بنين بالمركز الأول</image:caption>
     </image:image>
   </url>
 </urlset>
