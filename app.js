@@ -48,7 +48,7 @@ const APP_DATA = {
     {
       code: "FIG. 03",
       src: "assets/images/sports-field.jpg",
-      alt: "الملعب الخماسي النجيل الصناعي بمدرسة بني مزار الثانوية الجديدة بنين (ثانوية بني مزار)",
+      alt: "الملعب الخماسي النجيل الصناعي بالمدرسة",
       label: "الملعب الأولمبي",
       title: "الملعب الخماسي بالنجيل الصناعي",
       meta: "جدارية الألعاب الأولمبية والأنشطة الرياضية",
@@ -462,14 +462,6 @@ const APP_DATA = {
     {
       q: "كيف يتزامن الموقع مع أحدث منشور على جروب فيسبوك المدرسة؟",
       a: `يعمل الموقع عبر نقطة <code>/api/fb-latest</code> التي تجلب أحدث منشور وتعرض المدة الزمنية الحية منذ نشره، مع إمكانية ربط تغذية RSS لجروب <a href="https://facebook.com/groups/alsanay2014/" target="_blank" rel="noopener noreferrer">alsanay2014</a> للتحديث التلقائي كل ١٥ دقيقة.`,
-    },
-    {
-      q: "ما هي ثانوية بني مزار بنين؟",
-      a: `<strong>ثانوية بني مزار بنين</strong> هي الاسم المتداول لـ <strong>مدرسة بني مزار الثانوية الجديدة بنين</strong> بشرق المحطة، التابعة لإدارة بني مزار التعليمية بمحافظة المنيا، وتضم الصفوف الثلاثة للمرحلة الثانوية العامة (الشعب العلمية والأدبية).`,
-    },
-    {
-      q: "هل مدرسة بني مزار الثانوية الجديدة هي نفسها ثانوية شرق المحطة؟",
-      a: `نعم، تُعرف المدرسة أيضاً بين الطلاب وأولياء الأمور باسم <strong>ثانوية شرق المحطة</strong> و<strong>الثانوية بنين بني مزار</strong> لوقوعها في منطقة شرق المحطة بجوار محطة القطار.`,
     },
   ],
 };
@@ -1602,4 +1594,62 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
   updateActiveNavOnScroll();
+
+  // شريط اللقطات التلقائي في أسفل الموقع (33 صورة)
+  initCampusReelMarquee();
 });
+
+function initCampusReelMarquee() {
+  const track = document.getElementById("campusReelTrack");
+  const viewport = document.getElementById("campusReelViewport");
+  const toggleBtn = document.getElementById("campusReelToggleBtn");
+  if (!track || !viewport) return;
+
+  const photos = Array.from({ length: 33 }, (_, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    return {
+      src: `assets/images/campus-reel/reel-${num}.jpg`,
+      title: `لقطة من رحاب المدرسة (${num} / 33)`,
+      desc: "مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة",
+    };
+  });
+
+  const renderGroup = (isClone) =>
+    photos
+      .map(
+        (photo, idx) => `
+        <button
+          type="button"
+          class="reel-photo-card"
+          data-reel-index="${idx}"
+          ${isClone ? 'aria-hidden="true" tabindex="-1"' : `aria-label="تكبير ${photo.title}"`}
+        >
+          <img src="${photo.src}" alt="${isClone ? "" : photo.title}" loading="lazy" decoding="async" />
+          <span class="reel-card-shine" aria-hidden="true"></span>
+          <span class="reel-card-meta" dir="rtl">
+            <span class="reel-card-num" dir="ltr">#${String(idx + 1).padStart(2, "0")}</span>
+            <span class="reel-card-zoom">معاينة</span>
+          </span>
+        </button>
+      `
+      )
+      .join("");
+
+  track.innerHTML = renderGroup(false) + renderGroup(true);
+
+  track.addEventListener("click", (e) => {
+    const card = e.target.closest(".reel-photo-card");
+    if (!card) return;
+    const idx = Number(card.dataset.reelIndex || 0);
+    openLightboxCustom(photos, idx);
+  });
+
+  if (toggleBtn) {
+    const labelSpan = toggleBtn.querySelector("span:last-child");
+    toggleBtn.addEventListener("click", () => {
+      const paused = viewport.classList.toggle("is-paused");
+      toggleBtn.setAttribute("aria-pressed", String(paused));
+      if (labelSpan) labelSpan.textContent = paused ? "تشغيل الحركة" : "إيقاف الحركة";
+    });
+  }
+}
