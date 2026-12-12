@@ -1595,7 +1595,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
   updateActiveNavOnScroll();
 
-  // شريط اللقطات التلقائي في أسفل الموقع (33 صورة)
+  // شريط اللقطات التلقائي في أسفل الموقع (34 صورة)
   initCampusReelMarquee();
 });
 
@@ -1605,11 +1605,32 @@ function initCampusReelMarquee() {
   const toggleBtn = document.getElementById("campusReelToggleBtn");
   if (!track || !viewport) return;
 
-  const photos = Array.from({ length: 23 }, (_, i) => {
+  const extraFiles = [
+    "Gemini_Generated_Image_lv06y7lv06y7lv06.jpeg",
+    "Gemini_Generated_Image_lv06y7lv06y7lv06 (1).jpeg",
+    "Gemini_Generated_Image_lv06y7lv06y7lv06 (2).jpeg",
+    "Gemini_Generated_Image_lv06y7lv06y7lv06 (3).jpeg",
+    "Gemini_Generated_Image_tr1820tr1820tr18.jpeg",
+    "Gemini_Generated_Image_tr1820tr1820tr18 (1).jpeg",
+    "Screenshot 2026-12-12 170438.png",
+    "Screenshot 2026-12-12 170456.png",
+    "Screenshot 2026-12-12 170511.png",
+    "Screenshot 2026-12-12 170523.png",
+    "Screenshot 2026-12-12 170532.png",
+  ];
+  const baseCount = 23;
+  const totalCount = baseCount + extraFiles.length;
+
+  const photoSources = [
+    ...Array.from({ length: baseCount }, (_, i) => `reel-${String(i + 1).padStart(2, "0")}.jpg`),
+    ...extraFiles,
+  ];
+
+  const photos = photoSources.map((file, i) => {
     const num = String(i + 1).padStart(2, "0");
     return {
-      src: `assets/images/campus-reel/reel-${num}.jpg`,
-      title: `لقطة من رحاب المدرسة (${num} / 23)`,
+      src: `assets/images/campus-reel/${file}`,
+      title: `لقطة من رحاب المدرسة (${num} / ${totalCount})`,
       desc: "مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة",
     };
   });
