@@ -1605,11 +1605,11 @@ function initCampusReelMarquee() {
   const toggleBtn = document.getElementById("campusReelToggleBtn");
   if (!track || !viewport) return;
 
-  const photos = Array.from({ length: 33 }, (_, i) => {
+  const photos = Array.from({ length: 23 }, (_, i) => {
     const num = String(i + 1).padStart(2, "0");
     return {
       src: `assets/images/campus-reel/reel-${num}.jpg`,
-      title: `لقطة من رحاب المدرسة (${num} / 33)`,
+      title: `لقطة من رحاب المدرسة (${num} / 23)`,
       desc: "مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة",
     };
   });
