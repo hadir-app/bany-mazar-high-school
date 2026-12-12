@@ -1635,7 +1635,7 @@ function initCampusReelMarquee() {
       )
       .join("");
 
-  track.innerHTML = renderGroup(false) + renderGroup(true);
+  track.innerHTML = renderGroup(false);
 
   track.addEventListener("click", (e) => {
     const card = e.target.closest(".reel-photo-card");

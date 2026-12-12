@@ -2938,18 +2938,18 @@ dialog.institutional-dialog::backdrop {
     animation: dialog-pop-in 0.32s var(--ease-editorial) both;
   }
 
-  /* شريط اللقطات التلقائي في أسفل الموقع */
+  /* شريط اللقطات التلقائي في أسفل الموقع (بدون تكرار للصور) */
   @keyframes campus-reel-scroll {
     from {
       transform: translate3d(0, 0, 0);
     }
     to {
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(calc(-100% + 100vw), 0, 0);
     }
   }
 
   .reel-marquee-track {
-    animation: campus-reel-scroll 68s linear infinite;
+    animation: campus-reel-scroll 58s ease-in-out infinite alternate;
     will-change: transform;
   }
 
