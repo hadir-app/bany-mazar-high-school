@@ -1370,41 +1370,8 @@ document.addEventListener("DOMContentLoaded", () => {
     syncHeroAutoplay();
   });
 
-  // المرصد المعماري التفاعلي
-  renderObservatoryTicks();
-  syncObservatoryToCairoTime();
-  document.getElementById("schoolDayScrubber")?.addEventListener("input", (e) => {
-    setObservatoryTimeSlot(Number(e.target.value));
-  });
-  document.getElementById("obsSyncLiveBtn")?.addEventListener("click", syncObservatoryToCairoTime);
-  document.querySelectorAll("[data-obs-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      APP_STATE.obsMode = btn.dataset.obsMode || "hybrid";
-      document.getElementById("observatoryStage")?.setAttribute("data-mode", APP_STATE.obsMode);
-      document.querySelectorAll("[data-obs-mode]").forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-    });
-  });
-  document.querySelectorAll(".campus-zone-node").forEach((node) => {
-    node.addEventListener("click", () => setObservatoryZone(node.dataset.zone));
-    node.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setObservatoryZone(node.dataset.zone);
-      }
-    });
-  });
-  document.querySelectorAll("[data-pick-zone]").forEach((btn) => {
-    btn.addEventListener("click", () => setObservatoryZone(btn.dataset.pickZone));
-  });
-
-  // الأقسام الثابتة والكادر والمنصات
+  // الأقسام الثابتة والمنصات
   renderStaticSectionsFromData();
-  renderDeptTabs();
-  renderFacultyCards();
   renderPortalsMatrix();
 
   bindAccessibleTablist(document.getElementById("portalAudienceTabs"), (tabBtn) => {
