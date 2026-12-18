@@ -41,6 +41,7 @@
     ".section-header-editorial",
     ".principal-portrait-plate",
     ".principal-manifesto-card",
+    ".admissions-workbench",
     ".observatory-workbench",
     ".fb-live-telemetry-bar",
     ".fb-latest-spotlight",

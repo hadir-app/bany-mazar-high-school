@@ -1392,13 +1392,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // البث الحي لأحدث منشور من فيسبوك + تحديث دوري كل ١٥ دقيقة + تحديث العداد كل دقيقة
-  loadLiveFacebookFeed(false);
-  setInterval(() => {
-    if (APP_STATE.liveFeed) renderFacebookFeedUI();
-  }, 60000);
-  setInterval(() => {
-    loadLiveFacebookFeed(true);
-  }, 15 * 60 * 1000);
+  if (document.getElementById("fbLatestSpotlight")) {
+    loadLiveFacebookFeed(false);
+    setInterval(() => {
+      if (APP_STATE.liveFeed) renderFacebookFeedUI();
+    }, 60000);
+    setInterval(() => {
+      loadLiveFacebookFeed(true);
+    }, 15 * 60 * 1000);
+  }
 
   document.getElementById("fbForceRefreshBtn")?.addEventListener("click", () => loadLiveFacebookFeed(true));
 
@@ -1550,7 +1552,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sec.offsetTop <= triggerY) activeId = sec.id;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-      activeId = "location";
+      activeId = "campus-reel";
     }
     navLinks.forEach((l) => {
       const isAct = l.dataset.section === activeId;
@@ -1562,22 +1564,233 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateActiveNavOnScroll, { passive: true });
   updateActiveNavOnScroll();
 
-  // شريط اللقطات التلقائي في أسفل الموقع (33 صورة)
+  // مستندات التقديم والتحويل الرسمية (04 / ADMISSIONS & DOCS)
+  initAdmissionsDocs();
+
+  // شريط وشبكة صور هيئة التدريس في أسفل الموقع (22 صورة محسّنة)
   initCampusReelMarquee();
+
+  // زر العودة للأعلى بمؤشر التقدم الدائري
+  initBackToTopRing();
 });
+
+const ADMISSIONS_DOCS = [
+  {
+    id: "grade1",
+    tabLabel: "أولى ثانوي (مستجدين)",
+    badge: "الصف الأول الثانوي العام — المنيا",
+    title: "الأوراق المطلوبة لتقديم المستجدين بعد الشهادة الإعدادية",
+    guideHeading: "خطوات التقديم وتسليم الملف (الصف الأول الثانوي)",
+    note: "يُشترط استيفاء مجموع القبول المعتمد من مديرية التربية والتعليم بالمنيا والتسجيل الإلكتروني أولاً؛ وتُعلن المواعيد والحد الأدنى للقبول سنوياً عبر جروب المدرسة الرسمي ولوحة الإعلانات.",
+    docs: [
+      { id: "g1-1", text: "استمارة التقديم الإلكترونية المطبوعة من موقع تنسيق وزارة التربية والتعليم (tansiksec.emis.gov.eg) + ٣ صور منها.", req: "إلزامي" },
+      { id: "g1-2", text: "أصل شهادة النجاح في الشهادة الإعدادية (بيان الدرجات المعتمد) + ٤ صور واضحة منها.", req: "إلزامي" },
+      { id: "g1-3", text: "أصل شهادة الميلاد الكمبيوتر (حديثة) للطالب + ٤ صور منها.", req: "إلزامي" },
+      { id: "g1-4", text: "عدد ٦ صور شخصية حديثة للطالب (مقاس ٤×٦ خلفية بيضاء) مدوّن على ظهرها الاسم رباعياً.", req: "إلزامي" },
+      { id: "g1-5", text: "صورة بطاقة الرقم القومي لولي الأمر (الأب والأم) سارية ومدوّن عليها رقم الهاتف المحمول.", req: "إلزامي" },
+      { id: "g1-6", text: "أصل إيصال سداد المصروفات الدراسية من مكتب البريد المصري (أو فوري) + ٣ صور منه.", req: "إلزامي" },
+      { id: "g1-7", text: "ملف التقديم الكامل (حافظة بلاستيكية + طلب الالتحاق + إقرار ولي الأمر بالالتزام بالحضور واللوائح + بطاقة التأمين الصحي).", req: "إلزامي" },
+      { id: "g1-8", text: "الطوابع والدمغات المقررة (طابع مهن تعليمية + طابع دعم وتنمية المشروعات التعليمية وفق فئات الإدارة).", req: "إلزامي" },
+    ],
+    steps: [
+      "التسجيل الإلكتروني أولاً على بوابة تنسيق الثانوية العامة وطباعة استمارة القبول بالمدرسة.",
+      "سداد المصروفات الدراسية المقررة بمكتب البريد المصري والاحتفاظ بأصل الإيصال وصوره.",
+      "استيفاء كافة الأوراق والدمغات داخل ملف التقديم وحافظة بلاستيكية.",
+      "تسليم الملف بمكتب شؤون الطلاب بمقر المدرسة بشرق المحطة بحضور ولي الأمر في المواعيد المعلنة.",
+    ],
+  },
+  {
+    id: "transfer",
+    tabLabel: "التحويل (أولى / تانية / تالتة)",
+    badge: "التحويل بين المدارس الثانوية العامة",
+    title: "الأوراق والضوابط الرسمية للتحويل إلى المدرسة",
+    guideHeading: "مسار اعتماد طلب التحويل الرسمي",
+    note: "تُفحص طلبات التحويل للصف الأول الثانوي بلجان المديرية التعليمية بالمنيا، بينما تُرفع تحويلات الصفين الثاني والثالث الثانوي للجنة المركزية للتعليم الثانوي بالوزارة وفق الكتب الدورية المنظمة (غالباً خلال يوليو وأغسطس).",
+    docs: [
+      { id: "tr-1", text: "استمارة طلب التحويل المعتمدة (٤ نسخ مطبوعة) بعد التسجيل الإلكتروني المبدئي بالإدارة أو المديرية.", req: "إلزامي" },
+      { id: "tr-2", text: "أصل بيان نجاح آخر صف دراسي اجتازه الطالب (أو بيان قيد حديث مختوم بخاتم النسر) من المدرسة والإدارة المحوّل منها.", req: "إلزامي" },
+      { id: "tr-3", text: "صورة شهادة الميلاد المميكنة للطالب + صورة بطاقة الرقم القومي السارية لولي الأمر.", req: "إلزامي" },
+      { id: "tr-4", text: "إيصال سداد رسوم طلب التحويل المقررة (البريد / الدفع الإلكتروني) مرفقاً بالطوابع التعليمية المقررة.", req: "إلزامي" },
+      { id: "tr-5", text: "مستند سبب التحويل الموثّق (إيصال مرافق حديث أو عقد إيجار موثّق لتغيير السكن، أو بيان قيد للأخ لـ«لم الشمل»، أو حكم الولاية التعليمية).", req: "حسب السبب" },
+      { id: "tr-6", text: "موافقة اللجنة المركزية المختصة (ديوان المديرية لأولى ثانوي — أو اللجنة المركزية بالوزارة لثانية وثالثة ثانوي).", req: "اعتماد نهائي" },
+    ],
+    steps: [
+      "استيفاء طلب التحويل الإلكتروني والورقي في الفترة المعلنة بالإجازة الصيفية.",
+      "اعتماد بيان النجاح أو القيد من المدرسة الحالية والإدارة التعليمية التابع لها الطالب.",
+      "تقديم الملف للجنة المختصة بالمديرية (لأولى ثانوي) أو الوزارة (لثانية وثالثة ثانوي).",
+      "بعد صدور الموافقة النهائية، يُسلم الملف لشؤون الطلاب بالمدرسة لقيد الطالب رسمياً.",
+    ],
+  },
+  {
+    id: "exam3",
+    tabLabel: "استمارة امتحانات تالتة ثانوي",
+    badge: "الشهادة الثانوية العامة",
+    title: "مستندات تسليم استمارة التقدم لامتحانات الثانوية العامة",
+    guideHeading: "خطوات اعتماد استمارة الامتحانات بالمدرسة",
+    note: "يُرجى مراجعة بيانات الشعبة (علمي علوم / علمي رياضة / أدبي) واللغة الثانية والديانة بدقة تامة قبل الطباعة والتسليم لمكتب شؤون الطلاب.",
+    docs: [
+      { id: "ex-1", text: "استمارة التقديم الإلكترونية للامتحانات مطبوعة بالألوان من موقع الوزارة بعد التسجيل بالبريد المدرسي الموحد.", req: "إلزامي" },
+      { id: "ex-2", text: "أصل شهادة الميلاد الكمبيوتر الحديثة للطالب + ٢ صورة منها.", req: "إلزامي" },
+      { id: "ex-3", text: "عدد ٤ صور شخصية حديثة (٤×٦ خلفية بيضاء) مطابقة للصورة المرفوعة إلكترونياً ومكتوب عليها اسم الطالب.", req: "إلزامي" },
+      { id: "ex-4", text: "أصل إيصال سداد رسوم التقدم لامتحانات الثانوية العامة + إيصال المصروفات وتأمين التابلت (البريد / فوري) + ٢ صورة لكل إيصال.", req: "إلزامي" },
+      { id: "ex-5", text: "صورة بطاقة الرقم القومي للطالب (إن وُجدت) وصورة بطاقة ولي الأمر، داخل حافظة بلاستيكية.", req: "إلزامي" },
+    ],
+    steps: [
+      "تفعيل البريد المدرسي الموحد وتسجيل بيانات الاستمارة الإلكترونية ومراجعتها بدقة.",
+      "سداد رسوم التقدم للامتحانات والمصروفات الدراسية بمكتب البريد أو فوري.",
+      "طباعة الاستمارة بالألوان والتوقيع عليها من الطالب وولي الأمر.",
+      "تسليم الملف كاملاً لمكتب شؤون الطلاب بالمدرسة للمراجعة والختم قبل الموعد النهائي.",
+    ],
+  },
+];
+
+function initAdmissionsDocs() {
+  const tabsBar = document.getElementById("admissionsTabsBar");
+  const checklistEl = document.getElementById("admissionsChecklist");
+  const stepsEl = document.getElementById("admStepsList");
+  const copyBtn = document.getElementById("admCopyListBtn");
+  const resetBtn = document.getElementById("admResetChecksBtn");
+  const feedbackEl = document.getElementById("admCopyFeedback");
+  if (!tabsBar || !checklistEl || !stepsEl) return;
+
+  const STORAGE_KEY = "bmhs_admissions_checks_v1";
+  let checkedMap = {};
+  try {
+    checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+  } catch {
+    checkedMap = {};
+  }
+
+  let activeIdx = 0;
+
+  tabsBar.innerHTML = ADMISSIONS_DOCS.map(
+    (cat, i) => `
+      <button
+        type="button"
+        role="tab"
+        class="adm-tab-btn${i === 0 ? " active" : ""}"
+        data-adm-idx="${i}"
+        aria-selected="${i === 0 ? "true" : "false"}"
+        tabindex="${i === 0 ? "0" : "-1"}"
+      >
+        <span class="adm-tab-num" dir="ltr">0${i + 1}</span>
+        <span>${cat.tabLabel}</span>
+      </button>
+    `
+  ).join("");
+
+  function updateProgress(cat) {
+    const done = cat.docs.filter((d) => Boolean(checkedMap[d.id])).length;
+    const total = cat.docs.length;
+    const txtEl = document.getElementById("admProgressText");
+    const fillEl = document.getElementById("admProgressFill");
+    if (txtEl) txtEl.textContent = `${done} / ${total}`;
+    if (fillEl) fillEl.style.transform = `scaleX(${total ? done / total : 0})`;
+  }
+
+  function renderCategory(idx) {
+    activeIdx = Math.max(0, Math.min(ADMISSIONS_DOCS.length - 1, idx));
+    const cat = ADMISSIONS_DOCS[activeIdx];
+
+    tabsBar.querySelectorAll(".adm-tab-btn").forEach((btn, i) => {
+      const sel = i === activeIdx;
+      btn.classList.toggle("active", sel);
+      btn.setAttribute("aria-selected", String(sel));
+      btn.tabIndex = sel ? 0 : -1;
+    });
+
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    setTxt("admCategoryBadge", cat.badge);
+    setTxt("admPanelTitle", cat.title);
+    setTxt("admGuideHeading", cat.guideHeading);
+    setTxt("admOfficialNote", cat.note);
+    if (feedbackEl) feedbackEl.textContent = "";
+
+    checklistEl.innerHTML = cat.docs
+      .map((doc, i) => {
+        const isChecked = Boolean(checkedMap[doc.id]);
+        return `
+          <li class="adm-doc-item${isChecked ? " is-done" : ""}">
+            <label class="adm-doc-label">
+              <input type="checkbox" class="adm-doc-checkbox" data-doc-id="${doc.id}" ${isChecked ? "checked" : ""} />
+              <span class="adm-doc-num" dir="ltr">0${i + 1}</span>
+              <span class="adm-doc-text">${doc.text}</span>
+              <span class="adm-doc-tag">${doc.req}</span>
+            </label>
+          </li>
+        `;
+      })
+      .join("");
+
+    stepsEl.innerHTML = cat.steps.map((s) => `<li>${s}</li>`).join("");
+    updateProgress(cat);
+  }
+
+  tabsBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".adm-tab-btn");
+    if (!btn) return;
+    renderCategory(Number(btn.dataset.admIdx || 0));
+  });
+
+  checklistEl.addEventListener("change", (e) => {
+    const cb = e.target.closest(".adm-doc-checkbox");
+    if (!cb) return;
+    const id = cb.dataset.docId;
+    checkedMap[id] = cb.checked;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+    } catch {}
+    cb.closest(".adm-doc-item")?.classList.toggle("is-done", cb.checked);
+    updateProgress(ADMISSIONS_DOCS[activeIdx]);
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const cat = ADMISSIONS_DOCS[activeIdx];
+      const text = `${cat.title} — مدرسة بني مزار الثانوية الجديدة بنين:\n` + cat.docs.map((d, i) => `${i + 1}. ${d.text}`).join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        if (feedbackEl) feedbackEl.textContent = "تم نسخ قائمة المستندات بنجاح!";
+      } catch {
+        if (feedbackEl) feedbackEl.textContent = "تعذر النسخ التلقائي.";
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      const cat = ADMISSIONS_DOCS[activeIdx];
+      cat.docs.forEach((d) => {
+        delete checkedMap[d.id];
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      } catch {}
+      renderCategory(activeIdx);
+      if (feedbackEl) feedbackEl.textContent = "تمت إعادة ضبط العلامات.";
+    });
+  }
+
+  renderCategory(0);
+}
 
 function initCampusReelMarquee() {
   const track = document.getElementById("campusReelTrack");
   const viewport = document.getElementById("campusReelViewport");
   const toggleBtn = document.getElementById("campusReelToggleBtn");
+  const gridBtn = document.getElementById("campusReelGridBtn");
   if (!track || !viewport) return;
 
-  const photos = Array.from({ length: 23 }, (_, i) => {
+  const totalTeachers = 22;
+  const photos = Array.from({ length: totalTeachers }, (_, i) => {
     const num = String(i + 1).padStart(2, "0");
     return {
-      src: `assets/images/campus-reel/reel-${num}.jpg`,
-      title: `لقطة من رحاب المدرسة (${num} / 23)`,
-      desc: "مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة",
+      src: `assets/images/teachers/teacher-${num}.jpg`,
+      title: `أسرة هيئة التدريس (${num} / ${totalTeachers})`,
+      desc: "معلمو وقيادات مدرسة بني مزار الثانوية الجديدة بنين — شرق المحطة",
     };
   });
 
@@ -1591,7 +1804,7 @@ function initCampusReelMarquee() {
           data-reel-index="${idx}"
           ${isClone ? 'aria-hidden="true" tabindex="-1"' : `aria-label="تكبير ${photo.title}"`}
         >
-          <img src="${photo.src}" alt="${isClone ? "" : photo.title}" loading="lazy" decoding="async" />
+          <img src="${photo.src}" alt="${isClone ? "" : photo.title}" loading="eager" decoding="async" />
           <span class="reel-card-shine" aria-hidden="true"></span>
           <span class="reel-card-meta" dir="rtl">
             <span class="reel-card-num" dir="ltr">#${String(idx + 1).padStart(2, "0")}</span>
@@ -1602,7 +1815,8 @@ function initCampusReelMarquee() {
       )
       .join("");
 
-  track.innerHTML = renderGroup(false);
+  track.innerHTML = `<div class="reel-marquee-group">${renderGroup(false)}</div><div class="reel-marquee-group" aria-hidden="true">${renderGroup(true)}</div>`;
+  viewport.scrollLeft = 0;
 
   track.addEventListener("click", (e) => {
     const card = e.target.closest(".reel-photo-card");
@@ -1615,8 +1829,42 @@ function initCampusReelMarquee() {
     const labelSpan = toggleBtn.querySelector("span:last-child");
     toggleBtn.addEventListener("click", () => {
       const paused = viewport.classList.toggle("is-paused");
-      toggleBtn.setAttribute("aria-pressed", String(paused));
+      toggleBtn.classList.toggle("is-paused-state", paused);
       if (labelSpan) labelSpan.textContent = paused ? "تشغيل الحركة" : "إيقاف الحركة";
     });
   }
+
+  if (gridBtn) {
+    const gridLabel = gridBtn.querySelector("span:last-child");
+    gridBtn.addEventListener("click", () => {
+      const isGrid = viewport.classList.toggle("is-grid-mode");
+      if (gridLabel) {
+        gridLabel.textContent = isGrid ? "العودة للشريط المتحرك" : "عرض الشبكة الكاملة (٢٢)";
+      }
+      if (toggleBtn) toggleBtn.hidden = isGrid;
+    });
+  }
+}
+
+function initBackToTopRing() {
+  const btn = document.getElementById("backToTopBtn");
+  const circle = document.getElementById("backToTopCircle");
+  if (!btn) return;
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    btn.hidden = y < 420;
+    if (circle && y >= 420) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (y / max) * 100));
+      circle.style.strokeDashoffset = String(100 - pct);
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }

@@ -51,7 +51,7 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=10" />
+    <link rel="stylesheet" href="style.css?v=14" />
 
     <!-- Schema.org JSON-LD Structured Data: HighSchool -->
     <script type="application/ld+json">
@@ -190,9 +190,10 @@
         <nav class="primary-nav" id="primaryNav" aria-label="التنقل الرئيسي">
           <a href="#home" class="nav-link active" data-section="home">الرئيسية</a>
           <a href="#principal" class="nav-link" data-section="principal">القيادة</a>
-          <a href="#newsroom" class="nav-link" data-section="newsroom">أحدث منشور</a>
           <a href="#quick-links" class="nav-link" data-section="quick-links">المنصات</a>
+          <a href="#admissions" class="nav-link" data-section="admissions">مستندات التقديم</a>
           <a href="#highlights" class="nav-link" data-section="highlights">ذاكرة الصرح</a>
+          <a href="#campus-reel" class="nav-link" data-section="campus-reel">المعلمون</a>
           <a href="#location" class="nav-link" data-section="location">المقر</a>
         </nav>
 
@@ -224,20 +225,6 @@
           </button>
         </div>
       </div>
-
-      <!-- شريط التنبيه العاجل المرتبط تلقائياً بأحدث منشور على الجروب -->
-      <div class="breaking-ticker-bar" id="breakingTickerBar">
-        <div class="container breaking-ticker-inner">
-          <span class="breaking-label">
-            <span class="breaking-beacon" aria-hidden="true"></span>
-            <span>أحدث منشور بالجروب</span>
-          </span>
-          <a href="#newsroom" class="breaking-link" id="breakingTickerLink">
-            <span id="breakingTickerTitle">جاري الاتصال بمزود البث الحي لجروب المدرسة...</span>
-            <span class="breaking-age-chip" id="breakingTickerAge">مزامنة حية</span>
-          </a>
-        </div>
-      </div>
     </header>
 
     <!-- المسرح الافتتاحي المعماري -->
@@ -261,17 +248,17 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#newsroom" class="btn-arch btn-brass">
-              <span>أحدث منشور من فيسبوك</span>
+            <a href="#quick-links" class="btn-arch btn-brass">
+              <span>منصات كيريو والمعلمين</span>
               <span class="btn-arrow-box" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
               </span>
             </a>
-            <a href="#quick-links" class="btn-arch btn-crimson-solid">
-              <span>منصات كيريو والمعلمين</span>
+            <a href="#admissions" class="btn-arch btn-crimson-solid">
+              <span>مستندات التقديم والتحويل</span>
             </a>
-            <a href="#highlights" class="btn-arch btn-glass-outline">
-              <span>ذاكرة الصرح</span>
+            <a href="#campus-reel" class="btn-arch btn-glass-outline">
+              <span>أسرة المعلمين (٢٢)</span>
             </a>
           </div>
         </div>
@@ -392,76 +379,12 @@
         </div>
       </section>
 
-      <!-- 02. البث الحي لأحدث منشور من جروب المدرسة على فيسبوك + الأرشيف المنفصل -->
-      <section class="section-band band-alabaster" id="newsroom">
-        <div class="container">
-          <header class="section-header-editorial">
-            <div class="header-meta-row">
-              <span class="section-index-tag" dir="ltr">02 / LIVE FACEBOOK FEED</span>
-              <span class="arch-eyebrow">جلب أحدث منشور بالمدة الزمنية الحية أولاً بأول</span>
-            </div>
-            <div class="header-split-title">
-              <h2 class="arch-title">أحدث منشور من جروب المدرسة على فيسبوك</h2>
-              <div class="newsroom-controls-bar">
-                <button type="button" class="sync-action-btn" id="fbForceRefreshBtn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>
-                  <span>تحديث الآن</span>
-                </button>
-                <button type="button" class="sync-config-btn" id="openFbSyncConfigBtn">
-                  <span>ربط تلقائي / نشر منشور</span>
-                </button>
-              </div>
-            </div>
-          </header>
-
-          <!-- شريط حالة المزامنة الحية -->
-          <div class="fb-live-telemetry-bar">
-            <div class="fb-telemetry-left">
-              <span class="live-pulse-ring" aria-hidden="true"></span>
-              <span id="fbSyncStatus">جاري جلب أحدث منشور من الخادم...</span>
-            </div>
-            <a
-              href="https://facebook.com/groups/alsanay2014/"
-              target="_blank"
-              rel="noopener noreferrer"
-              id="fbGroupExternalLink"
-              class="fb-group-chip-link"
-            >
-              <span>زيارة الجروب الرسمي (alsanay2014)</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M17 7H7v10" /></svg>
-            </a>
-          </div>
-
-          <!-- بطاقة الأحدث + الأرشيف الموثق -->
-          <div class="fb-spotlight-layout">
-            <article class="fb-latest-spotlight" id="fbLatestSpotlight" aria-live="polite"></article>
-
-            <aside class="fb-archive-column" aria-label="أرشيف المنشورات السابقة">
-              <div class="archive-col-head">
-                <div>
-                  <h3>الأرشيف الموثق للجروب</h3>
-                  <span>منشورات وتكريمات موثقة سابقة</span>
-                </div>
-                <div class="news-cat-tabs" id="newsCatTabs" role="group" aria-label="تصفية أرشيف المنشورات">
-                  <button type="button" class="news-cat-btn active" data-cat="all" aria-pressed="true">الكل</button>
-                  <button type="button" class="news-cat-btn" data-cat="announcements" aria-pressed="false">البيانات</button>
-                  <button type="button" class="news-cat-btn" data-cat="honors" aria-pressed="false">التفوق</button>
-                  <button type="button" class="news-cat-btn" data-cat="activities" aria-pressed="false">الوفاء</button>
-                </div>
-              </div>
-
-              <div class="archive-list-stack" id="newsArchiveStack"></div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03. بوصلة الطالب والمعلم الذكية والمنصات الـ 16 + عداد الحصص الحي -->
+      <!-- 02. بوصلة الطالب والمعلم الذكية والمنصات الـ 16 + عداد الحصص الحي -->
       <section class="section-band band-sandstone" id="quick-links">
         <div class="container">
           <header class="section-header-editorial">
             <div class="header-meta-row">
-              <span class="section-index-tag" dir="ltr">03 / DIGITAL COMPASS</span>
+              <span class="section-index-tag" dir="ltr">02 / DIGITAL COMPASS</span>
               <span class="arch-eyebrow">البوابات الوزارية ومنصات كيريو وسبريكس والمعلمين</span>
             </div>
             <div class="header-split-title" id="teacher-portals">
@@ -526,8 +449,92 @@
         </div>
       </section>
 
-      <!-- 04. ذاكرة الصرح ولوحة الشرف الموثقة (POLARITY SHIFT: SMOKED OBSIDIAN) -->
-      <section class="section-band band-obsidian-dark" id="highlights">
+      <!-- 04. مستندات التقديم والتحويل الرسمية (مُجهّز ملف الطالب التفاعلي) -->
+      <section class="section-band band-limestone" id="admissions" aria-label="مستندات التقديم والتحويل في المدرسة">
+        <div class="container">
+          <header class="section-header-editorial">
+            <div class="header-meta-row">
+              <span class="section-index-tag" dir="ltr">03 / ADMISSIONS &amp; DOCS</span>
+              <span class="arch-eyebrow">الدليل الرسمي لأوراق التقديم والتحويل — إدارة بني مزار التعليمية</span>
+            </div>
+            <div class="header-split-title">
+              <h2 class="arch-title">مستندات التقديم والتحويل الرسمية بالمدرسة</h2>
+              <p class="arch-lead-note">اختر حالتك وعلّم على كل مستند جهّزته داخل ملفك عشان تروح مكتب شؤون الطلاب بملف مكتمل من أول مرة.</p>
+            </div>
+          </header>
+
+          <div class="admissions-workbench" id="admissionsWorkbench">
+            <div class="admissions-tabs-bar" id="admissionsTabsBar" role="tablist" aria-label="اختر نوع ملف التقديم"></div>
+
+            <div class="admissions-grid">
+              <!-- قائمة المستندات التفاعلية -->
+              <div class="admissions-checklist-panel">
+                <div class="admissions-panel-head">
+                  <div>
+                    <span class="crimson-stamp" id="admCategoryBadge">الصف الأول الثانوي العام</span>
+                    <h3 class="adm-panel-title" id="admPanelTitle">الأوراق المطلوبة لتقديم المستجدين (بعد الإعدادية)</h3>
+                  </div>
+                  <div class="adm-progress-box">
+                    <span class="mono-tag" id="admProgressText" dir="ltr">0 / 8</span>
+                    <div class="adm-progress-track">
+                      <span class="adm-progress-fill" id="admProgressFill"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="adm-checklist" id="admissionsChecklist"></ul>
+
+                <div class="adm-actions-footer">
+                  <button type="button" class="btn-arch btn-brass btn-compact" id="admCopyListBtn">
+                    <span>نسخ قائمة المستندات</span>
+                  </button>
+                  <button type="button" class="btn-arch btn-glass-outline btn-compact" id="admResetChecksBtn">
+                    <span>إعادة ضبط العلامات</span>
+                  </button>
+                  <span class="adm-copy-feedback" id="admCopyFeedback" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <!-- خطوات التسليم وضوابط شؤون الطلاب -->
+              <aside class="admissions-guide-rail">
+                <div class="adm-steps-card">
+                  <span class="mono-meta adm-rail-kicker" dir="ltr">SUBMISSION PROTOCOL</span>
+                  <h4 id="admGuideHeading">خطوات تسليم الملف بمكتب شؤون الطلاب</h4>
+                  <ol class="adm-steps-list" id="admStepsList"></ol>
+                </div>
+
+                <div class="adm-official-notice">
+                  <strong>تنبيه هام لأولياء الأمور والطلاب:</strong>
+                  <p id="admOfficialNote">
+                    يتم الإعلان عن الحد الأدنى لتنسيق القبول بالمنيا ومواعيد استلام الملفات سنوياً عبر جروب المدرسة الرسمي على فيسبوك ولوحة إعلانات المدرسة بشرق المحطة.
+                  </p>
+                  <div class="adm-notice-links">
+                    <a
+                      href="https://tansiksec.emis.gov.eg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-arch btn-crimson-solid btn-compact"
+                    >
+                      <span>بوابة التنسيق الإلكتروني</span>
+                    </a>
+                    <a
+                      href="https://facebook.com/groups/alsanay2014/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-arch btn-ink-outline btn-compact"
+                    >
+                      <span>متابعة المواعيد بالجروب</span>
+                    </a>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. ذاكرة الصرح ولوحة الشرف الموثقة (POLARITY SHIFT: SMOKED OBSIDIAN) -->
+      <section class="section-band band-obsidian-dark deferred-band" id="highlights">
         <div class="container">
           <header class="section-header-editorial header-on-dark">
             <div class="header-meta-row">
@@ -547,8 +554,8 @@
         </div>
       </section>
 
-      <!-- 05. المقر الجغرافي بشرق المحطة والأسئلة الشائعة -->
-      <section class="section-band band-sandstone" id="location">
+      <!-- 06. المقر الجغرافي بشرق المحطة والأسئلة الشائعة -->
+      <section class="section-band band-sandstone deferred-band" id="location">
         <div class="container">
           <header class="section-header-editorial">
             <div class="header-meta-row">
@@ -621,18 +628,27 @@
         </div>
       </section>
 
-      <!-- 06. شريط اللقطات التلقائي في أسفل الموقع -->
-      <section class="section-band band-obsidian-dark campus-reel-band" id="campus-reel" aria-label="شريط لقطات المدرسة التلقائي">
+      <!-- 07. شريط وشبكة صور هيئة التدريس في أسفل الموقع -->
+      <section class="section-band band-obsidian-dark campus-reel-band deferred-band" id="campus-reel" aria-label="شريط صور هيئة التدريس بالمدرسة">
         <div class="container">
           <header class="section-header-editorial header-on-dark reel-header-compact">
             <div class="header-meta-row">
-              <span class="section-index-tag tag-brass" dir="ltr">06 / LIVE CAMPUS REEL</span>
-              <span class="arch-eyebrow">٢٣ لقطة موثقة تتحرك تلقائياً — اضغط على أي صورة للتكبير</span>
+              <span class="section-index-tag tag-brass" dir="ltr">06 / FACULTY GALLERY</span>
+              <span class="arch-eyebrow">٢٢ صورة موثقة لأسرة المعلمين تتحرك تلقائياً — اضغط على أي صورة للتكبير</span>
             </div>
             <div class="header-split-title">
-              <h2 class="arch-title">جولة مصورة متجددة داخل صرح المدرسة</h2>
+              <h2 class="arch-title">أسرة هيئة التدريس والقيادة المدرسية</h2>
               <div class="reel-controls-cluster">
-                <button type="button" class="reel-toggle-btn" id="campusReelToggleBtn" aria-pressed="false">
+                <button type="button" class="reel-toggle-btn" id="campusReelGridBtn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="reel-btn-svg">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                  <span>عرض الشبكة الكاملة (٢٢)</span>
+                </button>
+                <button type="button" class="reel-toggle-btn" id="campusReelToggleBtn">
                   <span class="reel-status-dot" aria-hidden="true"></span>
                   <span>إيقاف الحركة</span>
                 </button>
@@ -667,9 +683,10 @@
           <h4>أقسام البوابة</h4>
           <ul>
             <li><a href="#principal">كلمة مدير المدرسة</a></li>
-            <li><a href="#newsroom">أحدث منشور فيسبوك</a></li>
             <li><a href="#quick-links">بوصلة المنصات الـ ١٦</a></li>
+            <li><a href="#admissions">مستندات التقديم والتحويل</a></li>
             <li><a href="#highlights">ذاكرة الصرح ولوحة الشرف</a></li>
+            <li><a href="#campus-reel">أسرة هيئة التدريس (٢٢)</a></li>
             <li><a href="#location">موقع المدرسة</a></li>
             <li><a href="#faq">الأسئلة الشائعة</a></li>
           </ul>
@@ -691,7 +708,17 @@
 
       <div class="container footer-bottom-strip">
         <p>© جميع الحقوق محفوظة — مدرسة بني مزار الثانوية الجديدة بنين (شرق المحطة) — مديرية التربية والتعليم بالمنيا</p>
-        <p class="footer-credits">تصميم وتطوير: <strong>يوسف احمد محمد صبحي</strong> و <strong>يوسف محمد علي السيد</strong></p>
+        <p class="footer-credits">
+          تم تطوير هذه المنصة بجهود طلاب المدرسة:
+          <a
+            href="https://wa.me/201110571391"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-credit-link"
+            aria-label="تواصل عبر واتساب مع يوسف محمد علي"
+          ><strong>يوسف محمد علي</strong></a>
+          و <strong>يوسف احمد محمد صبحي</strong> و <strong>مهند علي محمود شوكت</strong>
+        </p>
       </div>
     </footer>
 
@@ -784,7 +811,18 @@
       </div>
     </dialog>
 
-    <script src="app.js?v=11"></script>
-    <script src="animations.js?v=5"></script>
+    <!-- زر العودة للأعلى بمؤشر التقدم الدائري -->
+    <button type="button" class="back-to-top-ring" id="backToTopBtn" aria-label="العودة إلى أعلى الصفحة" hidden>
+      <svg viewBox="0 0 44 44" aria-hidden="true" class="ring-progress-svg">
+        <circle cx="22" cy="22" r="19" class="ring-track-circle" />
+        <circle cx="22" cy="22" r="19" class="ring-fill-circle" id="backToTopCircle" pathLength="100" />
+      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ring-arrow-svg">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
+    </button>
+
+    <script src="app.js?v=15"></script>
+    <script src="animations.js?v=7"></script>
   </body>
 </html>
