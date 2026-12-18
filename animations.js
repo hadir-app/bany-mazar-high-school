@@ -52,8 +52,7 @@
     ".org-hierarchy-box",
     ".teachers-toolbar",
     ".location-master-card",
-    ".faq-block-wrap",
-    ".footer-top-grid > *"
+    ".faq-block-wrap"
   ];
 
   // المجموعات التي تظهر عناصرها بتتابع زمني (Stagger)
